@@ -1,0 +1,12 @@
+{
+  "book_path": "data/opening_book.bin",
+  "model": "embedded_student_v2",
+  "child_search_depth": 7,
+  "root_equiv_depth": 8,
+  "entries": 1080,
+  "ply1_entries": 432,
+  "tb_k4_loaded": true,
+  "strict_exact_depth_tt": true,
+  "mpc": false,
+  "elapsed_sec": 456.20
+}

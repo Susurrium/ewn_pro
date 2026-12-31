@@ -1,0 +1,189 @@
+{
+  "schema_version": "ewn_v2_h2h_suite_v1",
+  "matchups": [
+    {
+      "schema_version": "ewn_v2_h2h_crn_v1",
+      "timestamp_utc": "2026-12-14T15:30:55.206355+00:00",
+      "command": "ewn_pro\\tools\\bench_h2h_crn.py --bot-a ewn_pro\\work\\baselines\\bots\\v1_botzone.exe --bot-b ewn_pro\\work\\baselines\\bots\\021_xuanwenjing_v1.exe --args-b --time-ms 170 --name-a V1_botzone --name-b 021_xuanwenjing_v1 --ver-a v1_embed_h64_screlu --ver-b 021_v1_open_source --tb-a 1v1_embed --tb-b none --pairs 200 --time-limit 0.2 --workers 8 --seed 20261214 --append-suite ewn_pro\\work\\reports\\h2h_baseline.json",
+      "platform": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "cpu_count": 32,
+        "python": "3.13.15"
+      },
+      "config": {
+        "pairs": 200,
+        "total_games": 400,
+        "seed": 20261214,
+        "time_limit_s": 0.2,
+        "layout_time_limit_s": 2.0,
+        "layout_mode": "bot",
+        "workers": 8,
+        "elapsed_sec": 122.59
+      },
+      "bot_a": {
+        "name": "V1_botzone",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\v1_botzone.exe",
+        "args": [],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone",
+        "version": "v1_embed_h64_screlu",
+        "compiler_flags": "g++ -O2 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "1v1_embed",
+        "opening_book": "none",
+        "opening_strategy": "bot_native",
+        "keep_running_detected": false
+      },
+      "bot_b": {
+        "name": "021_xuanwenjing_v1",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\021_xuanwenjing_v1.exe",
+        "args": [
+          "--time-ms",
+          "170"
+        ],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone",
+        "version": "021_v1_open_source",
+        "compiler_flags": "g++ -O2 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "none",
+        "opening_book": "none",
+        "opening_strategy": "bot_native",
+        "keep_running_detected": true
+      },
+      "results": {
+        "a_wins": 203,
+        "b_wins": 197,
+        "a_win_rate": 0.5075,
+        "a_wilson_95ci": [
+          0.45867,
+          0.55619
+        ],
+        "a_as_red": {
+          "wins": 113,
+          "games": 200,
+          "win_rate": 0.565,
+          "wilson_95ci": [
+            0.49571,
+            0.63184
+          ]
+        },
+        "a_as_blue": {
+          "wins": 90,
+          "games": 200,
+          "win_rate": 0.45,
+          "wilson_95ci": [
+            0.38264,
+            0.51924
+          ]
+        },
+        "pair_outcomes": {
+          "a_2_0": 44,
+          "split_1_1": 115,
+          "b_2_0": 41,
+          "paired_win_rate": 0.5075,
+          "paired_se": 0.0231,
+          "paired_z_vs_50": 0.325
+        },
+        "mean_plies": 15.51,
+        "timing_ms": {
+          "a_move_mean": 166.54,
+          "a_move_p95": 200.04,
+          "a_move_max": 277.05,
+          "a_layout_mean": 15.65,
+          "b_move_mean": 132.16,
+          "b_move_p95": 171.42,
+          "b_move_max": 173.83,
+          "b_layout_mean": 50.45
+        }
+      }
+    },
+    {
+      "schema_version": "ewn_v2_h2h_crn_v1",
+      "timestamp_utc": "2026-12-14T15:35:10.889077+00:00",
+      "command": "ewn_pro\\tools\\bench_h2h_crn.py --bot-a ewn_pro\\work\\baselines\\bots\\v1_botzone.exe --bot-b ewn_pro\\work\\baselines\\bots\\004_spamton_v7.exe --name-a V1_botzone --name-b 004_spamton_v7 --ver-a v1_embed_h64_screlu --ver-b 004_v7_open_source --tb-a 1v1_embed --tb-b none --pairs 100 --time-limit 1.0 --workers 10 --seed 20261214 --append-suite ewn_pro\\work\\reports\\h2h_baseline.json",
+      "platform": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "cpu_count": 32,
+        "python": "3.13.15"
+      },
+      "config": {
+        "pairs": 100,
+        "total_games": 200,
+        "seed": 20261214,
+        "time_limit_s": 1.0,
+        "layout_time_limit_s": 2.0,
+        "layout_mode": "bot",
+        "workers": 10,
+        "elapsed_sec": 244.68
+      },
+      "bot_a": {
+        "name": "V1_botzone",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\v1_botzone.exe",
+        "args": [],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone",
+        "version": "v1_embed_h64_screlu",
+        "compiler_flags": "g++ -O2 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "1v1_embed",
+        "opening_book": "none",
+        "opening_strategy": "bot_native",
+        "keep_running_detected": false
+      },
+      "bot_b": {
+        "name": "004_spamton_v7",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\004_spamton_v7.exe",
+        "args": [],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone",
+        "version": "004_v7_open_source",
+        "compiler_flags": "g++ -O2 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "none",
+        "opening_book": "none",
+        "opening_strategy": "bot_native",
+        "keep_running_detected": false
+      },
+      "results": {
+        "a_wins": 108,
+        "b_wins": 92,
+        "a_win_rate": 0.54,
+        "a_wilson_95ci": [
+          0.47082,
+          0.60767
+        ],
+        "a_as_red": {
+          "wins": 57,
+          "games": 100,
+          "win_rate": 0.57,
+          "wilson_95ci": [
+            0.47215,
+            0.66267
+          ]
+        },
+        "a_as_blue": {
+          "wins": 51,
+          "games": 100,
+          "win_rate": 0.51,
+          "wilson_95ci": [
+            0.41348,
+            0.60578
+          ]
+        },
+        "pair_outcomes": {
+          "a_2_0": 24,
+          "split_1_1": 60,
+          "b_2_0": 16,
+          "paired_win_rate": 0.54,
+          "paired_se": 0.03153,
+          "paired_z_vs_50": 1.269
+        },
+        "mean_plies": 16.41,
+        "timing_ms": {
+          "a_move_mean": 711.02,
+          "a_move_p95": 879.96,
+          "a_move_max": 926.01,
+          "a_layout_mean": 19.38,
+          "b_move_mean": 702.12,
+          "b_move_p95": 888.26,
+          "b_move_max": 970.29,
+          "b_layout_mean": 18.24
+        }
+      }
+    }
+  ],
+  "updated_utc": "2026-12-14T15:35:11.035664+00:00"
+}

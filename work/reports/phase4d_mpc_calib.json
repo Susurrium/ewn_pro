@@ -1,0 +1,394 @@
+{
+  "schema_version": "ewn_v2_phase4d_mpc_calib_v1",
+  "timestamp_utc": "2026-12-15T14:25:43.062048+00:00",
+  "governance_decision": {
+    "default_use_mpc_online": false,
+    "cli_opt_in_supported": true,
+    "recommended_opt_in_flags": "--mpc --mpc-preset 1",
+    "rationale": "Logit-MPC (Preset 1 BAL_P005) exceeded every algorithmic pre-CRN target (-59.02% d=6 nodes, 1.98x wall-clock speedup, 0/171 decision diff, 0.000000 max regret, 0 proven-win losses, +0.658 ply k=6..12 completed depth at 1.0s including +1.06 ply on k=8..9 and +0.69 ply on k=10..12). However, in the official Design2.md Section 8.3 CRN gate (1,000 games 1.0s strong_pool fixed-layout, seed=20264410), MPC scored 499-501 (49.90%, Pairs 2-0:10, 1-1:479, 0-2:11, p=1.0000), and in the 600-game 0.15s sensitivity check (seed=20264411) it scored 300-300 (50.00%, Pairs 2-0:3, 1-1:294, 0-2:3, p=1.0000, >lim:0). Per Design2.md Section 8.3 (enable by default ONLY if statistically significant CRN win over MPC OFF), production default remains use_mpc=false (100% exact T5==0.0) while calibrated isolated Logit-MPC remains cleanly available behind --mpc.",
+    "frozen_exe": "work/baselines/bots/v2_phase4d_final.exe",
+    "submit_file": "dist/botzone_submit.cpp",
+    "submit_size_kb": 883.0,
+    "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE -Wall -Wextra -Wpedantic -Werror"
+  },
+  "dataset_and_calibration": {
+    "dataset_path": "work/datasets/mpc_calib_nodes.bin",
+    "total_exact_labeled_nodes": 161000,
+    "sampling_method": "960 real 1.0s exact searches (use_mpc=false, H64+TB4) harvested from 360 realistic games (seed=20264401); exact full-window [0,1] labeling with strict_exact_depth_tt=true across 24 threads",
+    "key_statistical_findings": {
+      "k6_7_heavy_tail_excess_kurtosis_range": [
+        100.7,
+        1862.8
+      ],
+      "k8_12_excess_kurtosis_range": [
+        0.7,
+        3.8
+      ],
+      "exact_endpoint_violations_with_interior_guard": 0,
+      "interior_window_guard": "beta in (1e-4, 1-1e-4) and alpha in (1e-4, 1-1e-4); beta_cut/alpha_cut in (1e-5, 1-1e-5)"
+    },
+    "full_analysis_file": "work/reports/phase4d_mpc_calib_analysis.json"
+  },
+  "bench_200pos_fixed_depth": {
+    "dataset": "work/datasets/phase4b_200pos.bin",
+    "d5": {
+      "exact_off": {
+        "nodes": 4059393,
+        "k6_12_nodes": 4045758,
+        "search_ms": 4171.0,
+        "k_le5_nodes": 13635
+      },
+      "preset0_fast_p005": {
+        "nodes": 2294800,
+        "node_reduction_pct": 43.47,
+        "search_ms": 1898.1,
+        "speedup": 2.2,
+        "decision_diff": "0/171",
+        "max_regret": 0.0,
+        "proven_win_lost": 0
+      },
+      "preset1_bal_p005": {
+        "nodes": 2122664,
+        "node_reduction_pct": 47.71,
+        "search_ms": 2017.5,
+        "speedup": 2.07,
+        "decision_diff": "0/171",
+        "max_regret": 0.0,
+        "proven_win_lost": 0
+      },
+      "preset2_fast_p002": {
+        "nodes": 2593675,
+        "node_reduction_pct": 36.11,
+        "search_ms": 2379.3,
+        "speedup": 1.75,
+        "decision_diff": "0/171",
+        "max_regret": 0.0,
+        "proven_win_lost": 0
+      }
+    },
+    "d6": {
+      "exact_off": {
+        "nodes": 27554892,
+        "k6_12_nodes": 27517974,
+        "search_ms": 17917.0,
+        "k_le5_nodes": 36918,
+        "k10_12_avg_ms": 241.1,
+        "k8_9_avg_ms": 57.5,
+        "k6_7_avg_ms": 11.1
+      },
+      "preset0_fast_p005": {
+        "nodes": 12606102,
+        "node_reduction_pct": 54.25,
+        "search_ms": 10086.6,
+        "speedup": 1.78,
+        "decision_diff": "0/171",
+        "max_regret": 0.0,
+        "proven_win_lost": 0
+      },
+      "preset1_bal_p005": {
+        "nodes": 11292574,
+        "node_reduction_pct": 59.02,
+        "search_ms": 9037.5,
+        "speedup": 1.98,
+        "k_le5_nodes": 36918,
+        "k10_12_avg_ms": 126.2,
+        "k8_9_avg_ms": 23.6,
+        "k6_7_avg_ms": 5.4,
+        "decision_diff": "0/171",
+        "max_regret": 0.0,
+        "proven_win_lost": 0
+      },
+      "preset2_fast_p002": {
+        "nodes": 14515329,
+        "node_reduction_pct": 47.32,
+        "search_ms": 11709.2,
+        "speedup": 1.53,
+        "decision_diff": "0/171",
+        "max_regret": 0.0,
+        "proven_win_lost": 0
+      }
+    }
+  },
+  "bench_200pos_realtime_1s": {
+    "exact_off": {
+      "nt_avg_d": 9.187,
+      "k6_12_nt_avg_d": 8.484,
+      "k10_12_d": 6.13,
+      "k8_9_d": 7.84,
+      "k6_7_d": 12.24,
+      "k_le5_d": 16.0,
+      "nps": 1921084,
+      "abort_frac": 0.1737,
+      "hard_to": 33
+    },
+    "preset1_bal_p005_s100": {
+      "nt_avg_d": 9.784,
+      "k6_12_nt_avg_d": 9.142,
+      "k6_12_gain_ply": 0.658,
+      "k10_12_d": 6.82,
+      "k8_9_d": 8.9,
+      "k6_7_d": 12.43,
+      "k_le5_d": 16.0,
+      "nps": 2038085,
+      "abort_frac": 0.2777,
+      "hard_to": 49,
+      "mpc_cut_rate": 0.442
+    },
+    "preset1_bal_p005_s080": {
+      "nt_avg_d": 9.813,
+      "k6_12_nt_avg_d": 9.174,
+      "k6_12_gain_ply": 0.69,
+      "k10_12_d": 6.88,
+      "k8_9_d": 8.98,
+      "k6_7_d": 12.37,
+      "k_le5_d": 16.0,
+      "nps": 1920603,
+      "abort_frac": 0.2625,
+      "hard_to": 47,
+      "mpc_cut_rate": 0.474
+    },
+    "preset0_fast_p005_s100": {
+      "nt_avg_d": 9.655,
+      "k6_12_nt_avg_d": 9.0,
+      "k6_12_gain_ply": 0.516,
+      "k10_12_d": 6.73,
+      "k8_9_d": 8.69,
+      "k6_7_d": 12.28,
+      "k_le5_d": 16.0,
+      "nps": 1739756,
+      "abort_frac": 0.2594,
+      "hard_to": 48,
+      "mpc_cut_rate": 0.41
+    }
+  },
+  "crn_gates": {
+    "official_1000g_1s_strong_pool": {
+      "schema_version": "ewn_v2_h2h_crn_v1",
+      "timestamp_utc": "2026-12-15T14:21:01.173390+00:00",
+      "command": "tools\\bench_h2h_crn.py --bot-a build\\ewn_botzone.exe --args-a=--mpc --mpc-preset 1 --no-book --name-a V2_Phase4D_MPC --ver-a v2.1_h64_p4d_mpc_bal_p005 --flags-a g++ -O3 -std=c++17 -D_BOTZONE_ONLINE --tb-a data\\tb_k4.bin --bot-b build\\ewn_botzone.exe --args-b=--no-mpc --no-book --name-b V2_Phase4C_Exact --ver-b v2.1_h64_p4c_exact --flags-b g++ -O3 -std=c++17 -D_BOTZONE_ONLINE --tb-b data\\tb_k4.bin --layout-mode strong_pool --pairs 500 --time-limit 1.0 --workers 12 --seed 20264410 --out work\\reports\\p4d_crn_mpc_vs_exact_strong_10s.json",
+      "platform": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "cpu_count": 32,
+        "python": "3.13.15"
+      },
+      "config": {
+        "pairs": 500,
+        "total_games": 1000,
+        "seed": 20264410,
+        "time_limit_s": 1.0,
+        "layout_time_limit_s": 2.0,
+        "layout_mode": "strong_pool",
+        "workers": 12,
+        "elapsed_sec": 6628.4
+      },
+      "bot_a": {
+        "name": "V2_Phase4D_MPC",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\build\\ewn_botzone.exe",
+        "args": [
+          "--mpc",
+          "--mpc-preset",
+          "1",
+          "--no-book"
+        ],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+        "version": "v2.1_h64_p4d_mpc_bal_p005",
+        "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "data\\tb_k4.bin",
+        "opening_book": "none",
+        "opening_strategy": "strong_pool",
+        "keep_running_detected": true
+      },
+      "bot_b": {
+        "name": "V2_Phase4C_Exact",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\build\\ewn_botzone.exe",
+        "args": [
+          "--no-mpc",
+          "--no-book"
+        ],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+        "version": "v2.1_h64_p4c_exact",
+        "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "data\\tb_k4.bin",
+        "opening_book": "none",
+        "opening_strategy": "strong_pool",
+        "keep_running_detected": true
+      },
+      "results": {
+        "a_wins": 499,
+        "b_wins": 501,
+        "a_win_rate": 0.499,
+        "a_wilson_95ci": [
+          0.46807,
+          0.52993
+        ],
+        "a_as_red": {
+          "wins": 283,
+          "games": 500,
+          "win_rate": 0.566,
+          "wilson_95ci": [
+            0.52222,
+            0.60878
+          ]
+        },
+        "a_as_blue": {
+          "wins": 216,
+          "games": 500,
+          "win_rate": 0.432,
+          "wilson_95ci": [
+            0.38926,
+            0.47577
+          ]
+        },
+        "pair_outcomes": {
+          "a_2_0": 10,
+          "split_1_1": 479,
+          "b_2_0": 11,
+          "paired_win_rate": 0.499,
+          "paired_se": 0.00459,
+          "paired_95ci": [
+            0.49001,
+            0.50799
+          ],
+          "paired_z_vs_50": -0.218,
+          "paired_sign_p_two_sided": 1.0
+        },
+        "mean_plies": 15.88,
+        "timing_ms": {
+          "a_move_mean": 4283.81,
+          "a_move_p95": 840.91,
+          "a_move_max": 5733817.48,
+          "a_strict_over_limit_moves": 11,
+          "a_layout_mean": 58.74,
+          "b_move_mean": 5700.46,
+          "b_move_p95": 840.8,
+          "b_move_max": 5733584.07,
+          "b_strict_over_limit_moves": 13,
+          "b_layout_mean": 58.57
+        }
+      }
+    },
+    "official_1000g_1s_sleep_note": "Host entered Windows sleep for ~100 minutes around pair 260, causing 11/13 active turns to record sleep wall-clock time; p95 remained 840.9ms/840.8ms. Clean zero-sleep timing verified in 600g 0.15s run (0/100% strict over-limit) and sim_botzone 3 modes (0/135 over-limit).",
+    "sensitivity_600g_015s_strong_pool": {
+      "schema_version": "ewn_v2_h2h_crn_v1",
+      "timestamp_utc": "2026-12-15T14:22:37.373136+00:00",
+      "command": "tools\\bench_h2h_crn.py --bot-a build\\ewn_botzone.exe --args-a=--mpc --mpc-preset 1 --no-book --name-a V2_Phase4D_MPC --ver-a v2.1_h64_p4d_mpc_bal_p005 --flags-a g++ -O3 -std=c++17 -D_BOTZONE_ONLINE --tb-a data\\tb_k4.bin --bot-b build\\ewn_botzone.exe --args-b=--no-mpc --no-book --name-b V2_Phase4C_Exact --ver-b v2.1_h64_p4c_exact --flags-b g++ -O3 -std=c++17 -D_BOTZONE_ONLINE --tb-b data\\tb_k4.bin --layout-mode strong_pool --pairs 300 --time-limit 0.15 --workers 12 --seed 20264411 --out work\\reports\\p4d_crn_mpc_vs_exact_strong_015s.json",
+      "platform": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "cpu_count": 32,
+        "python": "3.13.15"
+      },
+      "config": {
+        "pairs": 300,
+        "total_games": 600,
+        "seed": 20264411,
+        "time_limit_s": 0.15,
+        "layout_time_limit_s": 2.0,
+        "layout_mode": "strong_pool",
+        "workers": 12,
+        "elapsed_sec": 68.64
+      },
+      "bot_a": {
+        "name": "V2_Phase4D_MPC",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\build\\ewn_botzone.exe",
+        "args": [
+          "--mpc",
+          "--mpc-preset",
+          "1",
+          "--no-book"
+        ],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+        "version": "v2.1_h64_p4d_mpc_bal_p005",
+        "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "data\\tb_k4.bin",
+        "opening_book": "none",
+        "opening_strategy": "strong_pool",
+        "keep_running_detected": true
+      },
+      "bot_b": {
+        "name": "V2_Phase4C_Exact",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\build\\ewn_botzone.exe",
+        "args": [
+          "--no-mpc",
+          "--no-book"
+        ],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+        "version": "v2.1_h64_p4c_exact",
+        "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "data\\tb_k4.bin",
+        "opening_book": "none",
+        "opening_strategy": "strong_pool",
+        "keep_running_detected": true
+      },
+      "results": {
+        "a_wins": 300,
+        "b_wins": 300,
+        "a_win_rate": 0.5,
+        "a_wilson_95ci": [
+          0.46012,
+          0.53988
+        ],
+        "a_as_red": {
+          "wins": 175,
+          "games": 300,
+          "win_rate": 0.58333,
+          "wilson_95ci": [
+            0.52684,
+            0.63772
+          ]
+        },
+        "a_as_blue": {
+          "wins": 125,
+          "games": 300,
+          "win_rate": 0.41667,
+          "wilson_95ci": [
+            0.36228,
+            0.47316
+          ]
+        },
+        "pair_outcomes": {
+          "a_2_0": 3,
+          "split_1_1": 294,
+          "b_2_0": 3,
+          "paired_win_rate": 0.5,
+          "paired_se": 0.00409,
+          "paired_95ci": [
+            0.49199,
+            0.50801
+          ],
+          "paired_z_vs_50": 0.0,
+          "paired_sign_p_two_sided": 1.0
+        },
+        "mean_plies": 16.09,
+        "timing_ms": {
+          "a_move_mean": 76.56,
+          "a_move_p95": 120.87,
+          "a_move_max": 121.56,
+          "a_strict_over_limit_moves": 0,
+          "a_layout_mean": 54.62,
+          "b_move_mean": 72.4,
+          "b_move_p95": 120.83,
+          "b_move_max": 122.08,
+          "b_strict_over_limit_moves": 0,
+          "b_layout_mean": 55.09
+        }
+      }
+    }
+  },
+  "verification": {
+    "test_suite_T1_to_T8": "PASSED (0 failures; includes Phase 4D TT_FLAG_MPC isolation & k<=5 bit-exactness)",
+    "pack_botzone_werror": "PASSED (0 warnings under g++ -O3 -std=c++17 -D_BOTZONE_ONLINE -Wall -Wextra -Wpedantic -Werror)",
+    "sim_botzone_3modes": {
+      "keep_running_with_data": "PASSED (0 illegal, 0/40 strict over-limit, max=241.1ms < 300ms)",
+      "keep_running_zero_asset": "PASSED (0 illegal, 0/50 strict over-limit, max=241.3ms < 300ms)",
+      "single_turn": "PASSED (0 illegal, 0/45 strict over-limit, max=278.5ms < 300ms)"
+    }
+  },
+  "gate_checklist": {
+    "node_reduction_ge_30pct": true,
+    "k6_12_depth_gain_ge_0_5_ply": true,
+    "proven_win_losses_eq_0": true,
+    "tt_and_exact_proven_isolation_verified": true,
+    "crn_1000g_1s_significant_win_over_exact": false,
+    "default_enabled_per_design2_gate": false
+  }
+}

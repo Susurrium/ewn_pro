@@ -1,0 +1,888 @@
+{
+  "schema_version": "ewn_v2_phase4a_indep_eval_v1",
+  "timestamp_utc": "2026-12-15T06:06:02.026421+00:00",
+  "games_dataset": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\datasets\\phase4a_independent_games.json",
+  "overlap_audit": {
+    "total_moves": 3786,
+    "unique_root_orbits": 3477,
+    "root_hit_value_train": 675,
+    "root_hit_any_seen": 733,
+    "total_nonterminal_children": 13053,
+    "children_hit_value_train": 1772,
+    "children_hit_any_seen": 1948,
+    "moves_with_any_child_hit_any_seen": 1087,
+    "strictly_unseen_moves_count": 2436,
+    "strictly_unseen_moves_frac": 0.64342
+  },
+  "tb4_200k_unseen_audit": {
+    "unseen_unique_tb4_states": 192722,
+    "v1_nnue_mae": 0.064554,
+    "v21_h64_mae": 0.021609,
+    "v21_h64_se": 8.2e-05,
+    "v21_h64_95ci": [
+      0.021449,
+      0.021769
+    ],
+    "v21_h128_mae": 0.019675,
+    "v21_h128_se": 7.5e-05
+  },
+  "independent_regret_eval": {
+    "oracle_description": "H128_v21 + exact d=4 + complete k<=4 TB (strict_exact_depth_tt=true, MPC OFF)",
+    "all_independent_moves": {
+      "V1_NNUE_1ply": {
+        "overall": {
+          "count": 3650,
+          "mean_regret": 0.006382,
+          "p95_regret": 0.040989,
+          "exact_rate": 0.80795,
+          "gt_001_rate": 0.12384,
+          "gt_002_rate": 0.09151,
+          "gt_005_rate": 0.04055
+        },
+        "by_bucket": {
+          "k=12": {
+            "count": 432,
+            "mean_regret": 0.0015,
+            "p95_regret": 0.013931,
+            "exact_rate": 0.88426,
+            "gt_001_rate": 0.05787,
+            "gt_002_rate": 0.02778,
+            "gt_005_rate": 0.0
+          },
+          "k=10-11": {
+            "count": 866,
+            "mean_regret": 0.003918,
+            "p95_regret": 0.025623,
+            "exact_rate": 0.78984,
+            "gt_001_rate": 0.1097,
+            "gt_002_rate": 0.06697,
+            "gt_005_rate": 0.01848
+          },
+          "k=8-9": {
+            "count": 946,
+            "mean_regret": 0.006357,
+            "p95_regret": 0.042145,
+            "exact_rate": 0.7907,
+            "gt_001_rate": 0.14905,
+            "gt_002_rate": 0.11416,
+            "gt_005_rate": 0.04123
+          },
+          "k=6-7": {
+            "count": 917,
+            "mean_regret": 0.011644,
+            "p95_regret": 0.073105,
+            "exact_rate": 0.76009,
+            "gt_001_rate": 0.17775,
+            "gt_002_rate": 0.14068,
+            "gt_005_rate": 0.0807
+          },
+          "k=5": {
+            "count": 291,
+            "mean_regret": 0.008804,
+            "p95_regret": 0.070104,
+            "exact_rate": 0.82474,
+            "gt_001_rate": 0.09622,
+            "gt_002_rate": 0.09278,
+            "gt_005_rate": 0.06529
+          },
+          "k<=4": {
+            "count": 198,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          }
+        }
+      },
+      "V21_H64_1ply": {
+        "overall": {
+          "count": 3650,
+          "mean_regret": 0.002053,
+          "p95_regret": 0.012535,
+          "exact_rate": 0.87671,
+          "gt_001_rate": 0.05726,
+          "gt_002_rate": 0.03507,
+          "gt_005_rate": 0.01041
+        },
+        "by_bucket": {
+          "k=12": {
+            "count": 432,
+            "mean_regret": 0.000634,
+            "p95_regret": 0.005382,
+            "exact_rate": 0.93056,
+            "gt_001_rate": 0.02083,
+            "gt_002_rate": 0.00463,
+            "gt_005_rate": 0.0
+          },
+          "k=10-11": {
+            "count": 866,
+            "mean_regret": 0.001733,
+            "p95_regret": 0.010056,
+            "exact_rate": 0.84411,
+            "gt_001_rate": 0.05081,
+            "gt_002_rate": 0.01963,
+            "gt_005_rate": 0.00577
+          },
+          "k=8-9": {
+            "count": 946,
+            "mean_regret": 0.00263,
+            "p95_regret": 0.02122,
+            "exact_rate": 0.85835,
+            "gt_001_rate": 0.08034,
+            "gt_002_rate": 0.05391,
+            "gt_005_rate": 0.00951
+          },
+          "k=6-7": {
+            "count": 917,
+            "mean_regret": 0.003146,
+            "p95_regret": 0.021925,
+            "exact_rate": 0.86914,
+            "gt_001_rate": 0.07961,
+            "gt_002_rate": 0.05562,
+            "gt_005_rate": 0.02399
+          },
+          "k=5": {
+            "count": 291,
+            "mean_regret": 0.00119,
+            "p95_regret": 0.002323,
+            "exact_rate": 0.89347,
+            "gt_001_rate": 0.02405,
+            "gt_002_rate": 0.02405,
+            "gt_005_rate": 0.00687
+          },
+          "k<=4": {
+            "count": 198,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          }
+        }
+      },
+      "V1_NNUE_3ply_TB4": {
+        "overall": {
+          "count": 3650,
+          "mean_regret": 0.001922,
+          "p95_regret": 0.011278,
+          "exact_rate": 0.88438,
+          "gt_001_rate": 0.05425,
+          "gt_002_rate": 0.0337,
+          "gt_005_rate": 0.00959
+        },
+        "by_bucket": {
+          "k=12": {
+            "count": 432,
+            "mean_regret": 0.00086,
+            "p95_regret": 0.005351,
+            "exact_rate": 0.9213,
+            "gt_001_rate": 0.03009,
+            "gt_002_rate": 0.0162,
+            "gt_005_rate": 0.0
+          },
+          "k=10-11": {
+            "count": 866,
+            "mean_regret": 0.001661,
+            "p95_regret": 0.010239,
+            "exact_rate": 0.86028,
+            "gt_001_rate": 0.05081,
+            "gt_002_rate": 0.02309,
+            "gt_005_rate": 0.00693
+          },
+          "k=8-9": {
+            "count": 946,
+            "mean_regret": 0.00258,
+            "p95_regret": 0.021698,
+            "exact_rate": 0.85201,
+            "gt_001_rate": 0.08457,
+            "gt_002_rate": 0.05497,
+            "gt_005_rate": 0.00846
+          },
+          "k=6-7": {
+            "count": 917,
+            "mean_regret": 0.002866,
+            "p95_regret": 0.015777,
+            "exact_rate": 0.88113,
+            "gt_001_rate": 0.06434,
+            "gt_002_rate": 0.0458,
+            "gt_005_rate": 0.02181
+          },
+          "k=5": {
+            "count": 291,
+            "mean_regret": 0.000471,
+            "p95_regret": 2.5e-05,
+            "exact_rate": 0.93814,
+            "gt_001_rate": 0.00687,
+            "gt_002_rate": 0.00687,
+            "gt_005_rate": 0.00344
+          },
+          "k<=4": {
+            "count": 198,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          }
+        }
+      },
+      "V21_H64_3ply_TB4": {
+        "overall": {
+          "count": 3650,
+          "mean_regret": 0.000372,
+          "p95_regret": 0.000129,
+          "exact_rate": 0.94658,
+          "gt_001_rate": 0.01123,
+          "gt_002_rate": 0.00548,
+          "gt_005_rate": 0.00027
+        },
+        "by_bucket": {
+          "k=12": {
+            "count": 432,
+            "mean_regret": 6.6e-05,
+            "p95_regret": 0.0,
+            "exact_rate": 0.97222,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k=10-11": {
+            "count": 866,
+            "mean_regret": 0.000356,
+            "p95_regret": 0.001661,
+            "exact_rate": 0.93187,
+            "gt_001_rate": 0.00577,
+            "gt_002_rate": 0.00231,
+            "gt_005_rate": 0.0
+          },
+          "k=8-9": {
+            "count": 946,
+            "mean_regret": 0.000554,
+            "p95_regret": 0.001463,
+            "exact_rate": 0.93869,
+            "gt_001_rate": 0.02114,
+            "gt_002_rate": 0.00951,
+            "gt_005_rate": 0.0
+          },
+          "k=6-7": {
+            "count": 917,
+            "mean_regret": 0.000528,
+            "p95_regret": 0.000303,
+            "exact_rate": 0.94329,
+            "gt_001_rate": 0.01745,
+            "gt_002_rate": 0.00981,
+            "gt_005_rate": 0.00109
+          },
+          "k=5": {
+            "count": 291,
+            "mean_regret": 4.3e-05,
+            "p95_regret": 0.0,
+            "exact_rate": 0.95189,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k<=4": {
+            "count": 198,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          }
+        }
+      },
+      "V21_H64_4ply_TB4": {
+        "overall": {
+          "count": 3650,
+          "mean_regret": 0.000132,
+          "p95_regret": 0.0,
+          "exact_rate": 0.96466,
+          "gt_001_rate": 0.00219,
+          "gt_002_rate": 0.00027,
+          "gt_005_rate": 0.0
+        },
+        "by_bucket": {
+          "k=12": {
+            "count": 432,
+            "mean_regret": 8.7e-05,
+            "p95_regret": 0.0,
+            "exact_rate": 0.96759,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k=10-11": {
+            "count": 866,
+            "mean_regret": 0.000117,
+            "p95_regret": 0.0,
+            "exact_rate": 0.96189,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k=8-9": {
+            "count": 946,
+            "mean_regret": 0.00022,
+            "p95_regret": 0.0,
+            "exact_rate": 0.95455,
+            "gt_001_rate": 0.00634,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k=6-7": {
+            "count": 917,
+            "mean_regret": 0.000141,
+            "p95_regret": 0.0,
+            "exact_rate": 0.96838,
+            "gt_001_rate": 0.00218,
+            "gt_002_rate": 0.00109,
+            "gt_005_rate": 0.0
+          },
+          "k=5": {
+            "count": 291,
+            "mean_regret": 2.4e-05,
+            "p95_regret": 0.0,
+            "exact_rate": 0.96564,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k<=4": {
+            "count": 198,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          }
+        }
+      }
+    },
+    "strictly_unseen_children_subset": {
+      "V1_NNUE_1ply": {
+        "overall": {
+          "count": 2319,
+          "mean_regret": 0.007234,
+          "p95_regret": 0.047125,
+          "exact_rate": 0.79905,
+          "gt_001_rate": 0.13713,
+          "gt_002_rate": 0.10306,
+          "gt_005_rate": 0.04743
+        },
+        "by_bucket": {
+          "k=12": {
+            "count": 44,
+            "mean_regret": 0.00325,
+            "p95_regret": 0.017964,
+            "exact_rate": 0.77273,
+            "gt_001_rate": 0.13636,
+            "gt_002_rate": 0.04545,
+            "gt_005_rate": 0.0
+          },
+          "k=10-11": {
+            "count": 410,
+            "mean_regret": 0.005095,
+            "p95_regret": 0.038031,
+            "exact_rate": 0.77073,
+            "gt_001_rate": 0.13415,
+            "gt_002_rate": 0.08537,
+            "gt_005_rate": 0.03171
+          },
+          "k=8-9": {
+            "count": 808,
+            "mean_regret": 0.005974,
+            "p95_regret": 0.040595,
+            "exact_rate": 0.81312,
+            "gt_001_rate": 0.13614,
+            "gt_002_rate": 0.1052,
+            "gt_005_rate": 0.03837
+          },
+          "k=6-7": {
+            "count": 759,
+            "mean_regret": 0.010501,
+            "p95_regret": 0.069787,
+            "exact_rate": 0.7668,
+            "gt_001_rate": 0.16864,
+            "gt_002_rate": 0.13043,
+            "gt_005_rate": 0.06983
+          },
+          "k=5": {
+            "count": 195,
+            "mean_regret": 0.008954,
+            "p95_regret": 0.065232,
+            "exact_rate": 0.82564,
+            "gt_001_rate": 0.09744,
+            "gt_002_rate": 0.09231,
+            "gt_005_rate": 0.06667
+          },
+          "k<=4": {
+            "count": 103,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          }
+        }
+      },
+      "V21_H64_1ply": {
+        "overall": {
+          "count": 2319,
+          "mean_regret": 0.002308,
+          "p95_regret": 0.016012,
+          "exact_rate": 0.8715,
+          "gt_001_rate": 0.06382,
+          "gt_002_rate": 0.04226,
+          "gt_005_rate": 0.01164
+        },
+        "by_bucket": {
+          "k=12": {
+            "count": 44,
+            "mean_regret": 0.002159,
+            "p95_regret": 0.01519,
+            "exact_rate": 0.79545,
+            "gt_001_rate": 0.09091,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k=10-11": {
+            "count": 410,
+            "mean_regret": 0.002134,
+            "p95_regret": 0.013129,
+            "exact_rate": 0.8561,
+            "gt_001_rate": 0.05366,
+            "gt_002_rate": 0.02927,
+            "gt_005_rate": 0.0122
+          },
+          "k=8-9": {
+            "count": 808,
+            "mean_regret": 0.002299,
+            "p95_regret": 0.020531,
+            "exact_rate": 0.87005,
+            "gt_001_rate": 0.07178,
+            "gt_002_rate": 0.05198,
+            "gt_005_rate": 0.00619
+          },
+          "k=6-7": {
+            "count": 759,
+            "mean_regret": 0.003005,
+            "p95_regret": 0.020487,
+            "exact_rate": 0.86693,
+            "gt_001_rate": 0.07773,
+            "gt_002_rate": 0.05138,
+            "gt_005_rate": 0.02108
+          },
+          "k=5": {
+            "count": 195,
+            "mean_regret": 0.001257,
+            "p95_regret": 0.004552,
+            "exact_rate": 0.87692,
+            "gt_001_rate": 0.02564,
+            "gt_002_rate": 0.02564,
+            "gt_005_rate": 0.00513
+          },
+          "k<=4": {
+            "count": 103,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          }
+        }
+      },
+      "V1_NNUE_3ply_TB4": {
+        "overall": {
+          "count": 2319,
+          "mean_regret": 0.002055,
+          "p95_regret": 0.012557,
+          "exact_rate": 0.8784,
+          "gt_001_rate": 0.05865,
+          "gt_002_rate": 0.03579,
+          "gt_005_rate": 0.00992
+        },
+        "by_bucket": {
+          "k=12": {
+            "count": 44,
+            "mean_regret": 0.001778,
+            "p95_regret": 0.013192,
+            "exact_rate": 0.84091,
+            "gt_001_rate": 0.06818,
+            "gt_002_rate": 0.02273,
+            "gt_005_rate": 0.0
+          },
+          "k=10-11": {
+            "count": 410,
+            "mean_regret": 0.002189,
+            "p95_regret": 0.013879,
+            "exact_rate": 0.84146,
+            "gt_001_rate": 0.06829,
+            "gt_002_rate": 0.03415,
+            "gt_005_rate": 0.00976
+          },
+          "k=8-9": {
+            "count": 808,
+            "mean_regret": 0.002199,
+            "p95_regret": 0.01664,
+            "exact_rate": 0.86634,
+            "gt_001_rate": 0.07302,
+            "gt_002_rate": 0.04455,
+            "gt_005_rate": 0.00743
+          },
+          "k=6-7": {
+            "count": 759,
+            "mean_regret": 0.002474,
+            "p95_regret": 0.012149,
+            "exact_rate": 0.88406,
+            "gt_001_rate": 0.05797,
+            "gt_002_rate": 0.03953,
+            "gt_005_rate": 0.01581
+          },
+          "k=5": {
+            "count": 195,
+            "mean_regret": 0.000689,
+            "p95_regret": 5.4e-05,
+            "exact_rate": 0.92821,
+            "gt_001_rate": 0.01026,
+            "gt_002_rate": 0.01026,
+            "gt_005_rate": 0.00513
+          },
+          "k<=4": {
+            "count": 103,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          }
+        }
+      },
+      "V21_H64_3ply_TB4": {
+        "overall": {
+          "count": 2319,
+          "mean_regret": 0.000441,
+          "p95_regret": 0.000394,
+          "exact_rate": 0.94265,
+          "gt_001_rate": 0.01466,
+          "gt_002_rate": 0.00733,
+          "gt_005_rate": 0.00043
+        },
+        "by_bucket": {
+          "k=12": {
+            "count": 44,
+            "mean_regret": 6.9e-05,
+            "p95_regret": 0.0,
+            "exact_rate": 0.97727,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k=10-11": {
+            "count": 410,
+            "mean_regret": 0.00033,
+            "p95_regret": 0.001153,
+            "exact_rate": 0.93659,
+            "gt_001_rate": 0.00732,
+            "gt_002_rate": 0.00244,
+            "gt_005_rate": 0.0
+          },
+          "k=8-9": {
+            "count": 808,
+            "mean_regret": 0.000542,
+            "p95_regret": 0.001407,
+            "exact_rate": 0.93936,
+            "gt_001_rate": 0.02104,
+            "gt_002_rate": 0.0099,
+            "gt_005_rate": 0.0
+          },
+          "k=6-7": {
+            "count": 759,
+            "mean_regret": 0.000578,
+            "p95_regret": 0.000476,
+            "exact_rate": 0.93939,
+            "gt_001_rate": 0.01845,
+            "gt_002_rate": 0.01054,
+            "gt_005_rate": 0.00132
+          },
+          "k=5": {
+            "count": 195,
+            "mean_regret": 4.4e-05,
+            "p95_regret": 4e-06,
+            "exact_rate": 0.94359,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k<=4": {
+            "count": 103,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          }
+        }
+      },
+      "V21_H64_4ply_TB4": {
+        "overall": {
+          "count": 2319,
+          "mean_regret": 0.000156,
+          "p95_regret": 0.0,
+          "exact_rate": 0.96033,
+          "gt_001_rate": 0.00302,
+          "gt_002_rate": 0.0,
+          "gt_005_rate": 0.0
+        },
+        "by_bucket": {
+          "k=12": {
+            "count": 44,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k=10-11": {
+            "count": 410,
+            "mean_regret": 0.000165,
+            "p95_regret": 8e-06,
+            "exact_rate": 0.94878,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k=8-9": {
+            "count": 808,
+            "mean_regret": 0.000237,
+            "p95_regret": 0.0,
+            "exact_rate": 0.9505,
+            "gt_001_rate": 0.00743,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k=6-7": {
+            "count": 759,
+            "mean_regret": 0.000132,
+            "p95_regret": 0.0,
+            "exact_rate": 0.96838,
+            "gt_001_rate": 0.00132,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k=5": {
+            "count": 195,
+            "mean_regret": 1.6e-05,
+            "p95_regret": 0.0,
+            "exact_rate": 0.9641,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          },
+          "k<=4": {
+            "count": 103,
+            "mean_regret": 0.0,
+            "p95_regret": 0.0,
+            "exact_rate": 1.0,
+            "gt_001_rate": 0.0,
+            "gt_002_rate": 0.0,
+            "gt_005_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "search_diagnostics_1000ms": {
+    "model": "D:/code/projects/mixed/Botzone/ewn_pro/train/workspace/distill_v2_1/student_v2_final.nnue",
+    "time_limit_ms": 1000,
+    "tb_k4_loaded": true,
+    "total_positions": 200,
+    "buckets": {
+      "all": {
+        "total_moves": 200,
+        "nontrivial_moves": 171,
+        "mean_completed_depth_nontrivial": 8.7836,
+        "mean_attempted_depth_nontrivial": 9.2924,
+        "mean_ms_all": 526.4626,
+        "p95_ms_all": 780.815,
+        "max_ms_all": 781.2529,
+        "mean_ms_nontrivial": 615.7445,
+        "p95_ms_nontrivial": 780.8291,
+        "nps_nontrivial": 1260004.546,
+        "mean_nodes_nontrivial": 775840.8655,
+        "aborted_node_fraction": 0.3259,
+        "mean_leaf_evals_nontrivial": 240437.9357,
+        "eval_cache_hit_rate": 0.5147,
+        "mean_tt_hits_nontrivial": 155995.9591,
+        "mean_tb_hits_nontrivial": 43013.7427,
+        "mean_star2_cutoffs_nontrivial": 18917.5673,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 5,
+          "IMMEDIATE_WIN": 13,
+          "ALL_TB_EXACT": 11,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 29,
+          "SOFT_BUDGET": 55,
+          "HARD_TIMEOUT": 87
+        }
+      },
+      "k10_12": {
+        "total_moves": 60,
+        "nontrivial_moves": 60,
+        "mean_completed_depth_nontrivial": 5.9,
+        "mean_attempted_depth_nontrivial": 6.6167,
+        "mean_ms_all": 749.2575,
+        "p95_ms_all": 780.9486,
+        "max_ms_all": 781.2529,
+        "mean_ms_nontrivial": 749.2575,
+        "p95_ms_nontrivial": 780.9486,
+        "nps_nontrivial": 870625.3781,
+        "mean_nodes_nontrivial": 652322.6,
+        "aborted_node_fraction": 0.4618,
+        "mean_leaf_evals_nontrivial": 313468.4167,
+        "eval_cache_hit_rate": 0.4397,
+        "mean_tt_hits_nontrivial": 48472.9,
+        "mean_tb_hits_nontrivial": 74.95,
+        "mean_star2_cutoffs_nontrivial": 2735.5,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 0,
+          "IMMEDIATE_WIN": 0,
+          "ALL_TB_EXACT": 0,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 0,
+          "SOFT_BUDGET": 17,
+          "HARD_TIMEOUT": 43
+        }
+      },
+      "k8_9": {
+        "total_moves": 50,
+        "nontrivial_moves": 49,
+        "mean_completed_depth_nontrivial": 7.3469,
+        "mean_attempted_depth_nontrivial": 7.9796,
+        "mean_ms_all": 717.1721,
+        "p95_ms_all": 780.7946,
+        "max_ms_all": 780.9252,
+        "mean_ms_nontrivial": 731.8083,
+        "p95_ms_nontrivial": 780.7969,
+        "nps_nontrivial": 1169682.0168,
+        "mean_nodes_nontrivial": 855982.9796,
+        "aborted_node_fraction": 0.3815,
+        "mean_leaf_evals_nontrivial": 291321.8571,
+        "eval_cache_hit_rate": 0.5179,
+        "mean_tt_hits_nontrivial": 136959.0612,
+        "mean_tb_hits_nontrivial": 28262.551,
+        "mean_star2_cutoffs_nontrivial": 12414.1224,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 0,
+          "IMMEDIATE_WIN": 1,
+          "ALL_TB_EXACT": 0,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 0,
+          "SOFT_BUDGET": 18,
+          "HARD_TIMEOUT": 31
+        }
+      },
+      "k6_7": {
+        "total_moves": 50,
+        "nontrivial_moves": 46,
+        "mean_completed_depth_nontrivial": 11.5652,
+        "mean_attempted_depth_nontrivial": 11.8478,
+        "mean_ms_all": 471.7194,
+        "p95_ms_all": 780.5419,
+        "max_ms_all": 780.8417,
+        "mean_ms_nontrivial": 512.738,
+        "p95_ms_nontrivial": 780.5824,
+        "nps_nontrivial": 2046221.7212,
+        "mean_nodes_nontrivial": 1049175.7174,
+        "aborted_node_fraction": 0.1899,
+        "mean_leaf_evals_nontrivial": 172178.0,
+        "eval_cache_hit_rate": 0.626,
+        "mean_tt_hits_nontrivial": 331272.2826,
+        "mean_tb_hits_nontrivial": 118745.5435,
+        "mean_star2_cutoffs_nontrivial": 44892.413,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 2,
+          "IMMEDIATE_WIN": 2,
+          "ALL_TB_EXACT": 0,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 13,
+          "SOFT_BUDGET": 20,
+          "HARD_TIMEOUT": 13
+        }
+      },
+      "k5": {
+        "total_moves": 25,
+        "nontrivial_moves": 16,
+        "mean_completed_depth_nontrivial": 16.0,
+        "mean_attempted_depth_nontrivial": 16.0,
+        "mean_ms_all": 35.6927,
+        "p95_ms_all": 142.943,
+        "max_ms_all": 156.233,
+        "mean_ms_nontrivial": 55.7689,
+        "p95_ms_nontrivial": 150.0732,
+        "nps_nontrivial": 3725396.2554,
+        "mean_nodes_nontrivial": 207761.4375,
+        "aborted_node_fraction": 0.0,
+        "mean_leaf_evals_nontrivial": 6988.9375,
+        "eval_cache_hit_rate": 0.6984,
+        "mean_tt_hits_nontrivial": 113588.5,
+        "mean_tb_hits_nontrivial": 31480.8125,
+        "mean_star2_cutoffs_nontrivial": 24839.4375,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 3,
+          "IMMEDIATE_WIN": 6,
+          "ALL_TB_EXACT": 0,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 16,
+          "SOFT_BUDGET": 0,
+          "HARD_TIMEOUT": 0
+        }
+      },
+      "k_le4": {
+        "total_moves": 15,
+        "nontrivial_moves": 0,
+        "mean_completed_depth_nontrivial": 0.0,
+        "mean_attempted_depth_nontrivial": 0.0,
+        "mean_ms_all": 0.0118,
+        "p95_ms_all": 0.0231,
+        "max_ms_all": 0.0232,
+        "mean_ms_nontrivial": 0.0,
+        "p95_ms_nontrivial": 0.0,
+        "nps_nontrivial": 0.0,
+        "mean_nodes_nontrivial": 0.0,
+        "aborted_node_fraction": 0.0,
+        "mean_leaf_evals_nontrivial": 0.0,
+        "eval_cache_hit_rate": 0.0,
+        "mean_tt_hits_nontrivial": 0.0,
+        "mean_tb_hits_nontrivial": 0.0,
+        "mean_star2_cutoffs_nontrivial": 0.0,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 0,
+          "IMMEDIATE_WIN": 4,
+          "ALL_TB_EXACT": 11,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 0,
+          "SOFT_BUDGET": 0,
+          "HARD_TIMEOUT": 0
+        }
+      }
+    }
+  }
+}

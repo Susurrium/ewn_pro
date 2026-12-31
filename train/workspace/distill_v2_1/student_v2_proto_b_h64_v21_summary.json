@@ -1,0 +1,43 @@
+{
+  "name": "student_v2_proto_b_h64_v21",
+  "arch": "proto_b",
+  "h1": 64,
+  "w1_bits": 16,
+  "train_orbits": 3837902,
+  "rank_tuples": 465745,
+  "train_time_s": 910.6,
+  "float_metrics": {
+    "best_epoch": 30,
+    "val_mid_bce": 0.5598008632659912,
+    "val_mid_mae": 0.019665397703647614,
+    "val_tb4_bce": 0.31238606572151184,
+    "val_tb4_mae": 0.01981213688850403,
+    "w_race": 0.34525635838508606
+  },
+  "quantized_tb4_mae": 0.019813457503914833,
+  "replay_1ply_regret": 0.004034192301332951,
+  "replay_1ply_gt005": 0.021,
+  "export": {
+    "version": 3,
+    "arch": "proto_b",
+    "arch_id": 2,
+    "h1": 64,
+    "h2": 32,
+    "h3": 16,
+    "num_sparse": 3403,
+    "num_dense": 24,
+    "w1_bits": 16,
+    "w_race": 0.34525635838508606,
+    "params": 221250,
+    "raw_bytes": 442984,
+    "t7": {
+      "num_pos": 1000,
+      "scalar_max_diff": 0.001281440258026123,
+      "scalar_mean_diff": 0.0001719848660286516,
+      "avx2_max_diff": 0.001281440258026123,
+      "avx2_mean_diff": 0.0001719848660286516,
+      "scalar_vs_avx2_max_diff": 0.0
+    }
+  },
+  "nnue_path": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\train\\workspace\\distill_v2_1\\student_v2_proto_b_h64_v21.nnue"
+}

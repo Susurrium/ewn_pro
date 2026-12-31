@@ -1,0 +1,13 @@
+{
+  "name": "v1_baseline_O2",
+  "d4_id_nodes": 502488,
+  "d4_id_ms": 8.8e+02,
+  "timed_limit_ms": 1000,
+  "avg_depth_all": 7.44,
+  "avg_depth_10_12": 5.12,
+  "avg_depth_6_9": 7.83,
+  "avg_depth_5": 11.3,
+  "nps": 9e+05,
+  "avg_ms": 6.7e+02,
+  "total_nodes": 60885746
+}

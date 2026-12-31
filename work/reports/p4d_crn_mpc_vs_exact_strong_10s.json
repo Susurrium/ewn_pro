@@ -1,0 +1,105 @@
+{
+  "schema_version": "ewn_v2_h2h_crn_v1",
+  "timestamp_utc": "2026-12-15T14:21:01.173390+00:00",
+  "command": "tools\\bench_h2h_crn.py --bot-a build\\ewn_botzone.exe --args-a=--mpc --mpc-preset 1 --no-book --name-a V2_Phase4D_MPC --ver-a v2.1_h64_p4d_mpc_bal_p005 --flags-a g++ -O3 -std=c++17 -D_BOTZONE_ONLINE --tb-a data\\tb_k4.bin --bot-b build\\ewn_botzone.exe --args-b=--no-mpc --no-book --name-b V2_Phase4C_Exact --ver-b v2.1_h64_p4c_exact --flags-b g++ -O3 -std=c++17 -D_BOTZONE_ONLINE --tb-b data\\tb_k4.bin --layout-mode strong_pool --pairs 500 --time-limit 1.0 --workers 12 --seed 20264410 --out work\\reports\\p4d_crn_mpc_vs_exact_strong_10s.json",
+  "platform": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 32,
+    "python": "3.13.15"
+  },
+  "config": {
+    "pairs": 500,
+    "total_games": 1000,
+    "seed": 20264410,
+    "time_limit_s": 1.0,
+    "layout_time_limit_s": 2.0,
+    "layout_mode": "strong_pool",
+    "workers": 12,
+    "elapsed_sec": 6628.4
+  },
+  "bot_a": {
+    "name": "V2_Phase4D_MPC",
+    "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\build\\ewn_botzone.exe",
+    "args": [
+      "--mpc",
+      "--mpc-preset",
+      "1",
+      "--no-book"
+    ],
+    "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+    "version": "v2.1_h64_p4d_mpc_bal_p005",
+    "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE",
+    "tb_k4": "data\\tb_k4.bin",
+    "opening_book": "none",
+    "opening_strategy": "strong_pool",
+    "keep_running_detected": true
+  },
+  "bot_b": {
+    "name": "V2_Phase4C_Exact",
+    "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\build\\ewn_botzone.exe",
+    "args": [
+      "--no-mpc",
+      "--no-book"
+    ],
+    "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+    "version": "v2.1_h64_p4c_exact",
+    "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE",
+    "tb_k4": "data\\tb_k4.bin",
+    "opening_book": "none",
+    "opening_strategy": "strong_pool",
+    "keep_running_detected": true
+  },
+  "results": {
+    "a_wins": 499,
+    "b_wins": 501,
+    "a_win_rate": 0.499,
+    "a_wilson_95ci": [
+      0.46807,
+      0.52993
+    ],
+    "a_as_red": {
+      "wins": 283,
+      "games": 500,
+      "win_rate": 0.566,
+      "wilson_95ci": [
+        0.52222,
+        0.60878
+      ]
+    },
+    "a_as_blue": {
+      "wins": 216,
+      "games": 500,
+      "win_rate": 0.432,
+      "wilson_95ci": [
+        0.38926,
+        0.47577
+      ]
+    },
+    "pair_outcomes": {
+      "a_2_0": 10,
+      "split_1_1": 479,
+      "b_2_0": 11,
+      "paired_win_rate": 0.499,
+      "paired_se": 0.00459,
+      "paired_95ci": [
+        0.49001,
+        0.50799
+      ],
+      "paired_z_vs_50": -0.218,
+      "paired_sign_p_two_sided": 1.0
+    },
+    "mean_plies": 15.88,
+    "timing_ms": {
+      "a_move_mean": 4283.81,
+      "a_move_p95": 840.91,
+      "a_move_max": 5733817.48,
+      "a_strict_over_limit_moves": 11,
+      "a_layout_mean": 58.74,
+      "b_move_mean": 5700.46,
+      "b_move_p95": 840.8,
+      "b_move_max": 5733584.07,
+      "b_strict_over_limit_moves": 13,
+      "b_layout_mean": 58.57
+    }
+  }
+}

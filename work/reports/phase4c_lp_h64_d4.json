@@ -1,0 +1,3241 @@
+{
+  "matrix_path": "work\\datasets\\opening_h64_d4_720.bin",
+  "matrix_meta": {
+    "shape": [
+      720,
+      720
+    ],
+    "dtype": "float32",
+    "model": "embedded_student_v2",
+    "arch": 2,
+    "h1": 64,
+    "num_sparse": 3403,
+    "depth": 4,
+    "tb_k4_loaded": true,
+    "strict_exact_depth_tt": true,
+    "mpc": false,
+    "threads": 28,
+    "elapsed_sec": 262.26
+  },
+  "klein4_max_sym_err": 0.0,
+  "nash_exact": {
+    "game_value_red": 0.5490215122699738,
+    "game_value_blue": 0.45097848773002625,
+    "v_red_minimax_720": 0.5490215122699738,
+    "v_blue_red_cap_720": 0.5490215122699738,
+    "exploitability_gap_720": 0.0,
+    "red_support_orbits": [
+      {
+        "orb": 16,
+        "rep": 16,
+        "codes": [
+          16,
+          108,
+          703,
+          611
+        ],
+        "layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "orbit_weight": 1.0,
+        "code_weight": 0.25,
+        "avg_vs_uniform": 0.6019752530588044,
+        "pure_minimax": 0.5490215122699738
+      }
+    ],
+    "blue_support_orbits": [
+      {
+        "orb": 16,
+        "rep": 16,
+        "codes": [
+          16,
+          108,
+          703,
+          611
+        ],
+        "layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "orbit_weight": 1.0,
+        "code_weight": 0.25,
+        "blue_avg_vs_uniform": 0.511594156589773,
+        "blue_pure_minimax": 0.45097848773002625
+      }
+    ]
+  },
+  "orbit_16_info": {
+    "orb": 16,
+    "codes": [
+      16,
+      108,
+      703,
+      611
+    ],
+    "rep_layout": [
+      1,
+      2,
+      5,
+      6,
+      3,
+      4
+    ],
+    "code_16_layout": [
+      1,
+      2,
+      5,
+      6,
+      3,
+      4
+    ]
+  },
+  "named_red_audit": [
+    {
+      "name": "LP_Full_Red",
+      "support_codes": 4,
+      "v_red_minimax": 0.5490215122699738,
+      "exploitability_vs_nash": 0.0,
+      "worst_blue_code": 16,
+      "worst_blue_layout": [
+        1,
+        2,
+        5,
+        6,
+        3,
+        4
+      ],
+      "avg_vs_uniform720": 0.6019752530588044,
+      "vs_blue_pools": {
+        "LP_Full_Blue": 0.5490215122699738,
+        "V1_Blue": 0.5576173574328422,
+        "Orbit16_Uniform": 0.5490215122699738,
+        "Uniform_720": 0.6019752530588045,
+        "Bot004_Spamton_Blue": 0.5490215122699738,
+        "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+      }
+    },
+    {
+      "name": "V1_Red",
+      "support_codes": 12,
+      "v_red_minimax": 0.5408623329162597,
+      "exploitability_vs_nash": 0.008159179353714019,
+      "worst_blue_code": 108,
+      "worst_blue_layout": [
+        1,
+        6,
+        4,
+        2,
+        3,
+        5
+      ],
+      "avg_vs_uniform720": 0.5950036720322569,
+      "vs_blue_pools": {
+        "LP_Full_Blue": 0.5408623329162598,
+        "V1_Blue": 0.5499293963955056,
+        "Orbit16_Uniform": 0.5408623329162598,
+        "Uniform_720": 0.5950036720322569,
+        "Bot004_Spamton_Blue": 0.5408623329162598,
+        "Bot021_Xuanwenjing_Blue": 0.5470213652455806
+      }
+    },
+    {
+      "name": "Orbit16_Uniform_(16, 108, 703, 611)",
+      "support_codes": 4,
+      "v_red_minimax": 0.5490215122699738,
+      "exploitability_vs_nash": 0.0,
+      "worst_blue_code": 16,
+      "worst_blue_layout": [
+        1,
+        2,
+        5,
+        6,
+        3,
+        4
+      ],
+      "avg_vs_uniform720": 0.6019752530588044,
+      "vs_blue_pools": {
+        "LP_Full_Blue": 0.5490215122699738,
+        "V1_Blue": 0.5576173574328422,
+        "Orbit16_Uniform": 0.5490215122699738,
+        "Uniform_720": 0.6019752530588045,
+        "Bot004_Spamton_Blue": 0.5490215122699738,
+        "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+      }
+    },
+    {
+      "name": "Bot004_Spamton_Red",
+      "support_codes": 1,
+      "v_red_minimax": 0.5490010380744934,
+      "exploitability_vs_nash": 2.047419548034668e-05,
+      "worst_blue_code": 108,
+      "worst_blue_layout": [
+        1,
+        6,
+        4,
+        2,
+        3,
+        5
+      ],
+      "avg_vs_uniform720": 0.6019752530588044,
+      "vs_blue_pools": {
+        "LP_Full_Blue": 0.5490215122699738,
+        "V1_Blue": 0.5576173574328422,
+        "Orbit16_Uniform": 0.5490215122699738,
+        "Uniform_720": 0.6019752530588045,
+        "Bot004_Spamton_Blue": 0.5490419864654541,
+        "Bot021_Xuanwenjing_Blue": 0.5549040635426838
+      }
+    },
+    {
+      "name": "Bot021_Xuanwenjing_Red",
+      "support_codes": 12,
+      "v_red_minimax": 0.5424062351385752,
+      "exploitability_vs_nash": 0.006615277131398534,
+      "worst_blue_code": 108,
+      "worst_blue_layout": [
+        1,
+        6,
+        4,
+        2,
+        3,
+        5
+      ],
+      "avg_vs_uniform720": 0.5967255548967256,
+      "vs_blue_pools": {
+        "LP_Full_Blue": 0.5425382534662883,
+        "V1_Blue": 0.5513941482512156,
+        "Orbit16_Uniform": 0.5425382534662883,
+        "Uniform_720": 0.5967255548967255,
+        "Bot004_Spamton_Blue": 0.5426702717940013,
+        "Bot021_Xuanwenjing_Blue": 0.548518017994033
+      }
+    }
+  ],
+  "named_blue_audit": [
+    {
+      "name": "LP_Full_Blue",
+      "support_codes": 4,
+      "v_blue_red_cap": 0.5490215122699738,
+      "blue_minimax_winrate": 0.45097848773002625,
+      "exploitability_vs_nash": 0.0,
+      "worst_red_code": 16,
+      "worst_red_layout": [
+        1,
+        2,
+        5,
+        6,
+        3,
+        4
+      ],
+      "avg_blue_vs_uniform720": 0.511594156589773,
+      "blue_winrate_vs_red_pools": {
+        "LP_Full_Red": 0.45097848773002625,
+        "V1_Red": 0.45913766708374026,
+        "Uniform_720": 0.5115941565897729,
+        "Bot004_Spamton_Red": 0.45097848773002625,
+        "Bot021_Xuanwenjing_Red": 0.45746174653371174
+      }
+    },
+    {
+      "name": "V1_Blue",
+      "support_codes": 12,
+      "v_blue_red_cap": 0.5576173574328422,
+      "blue_minimax_winrate": 0.44238264256715776,
+      "exploitability_vs_nash": 0.008595845162868487,
+      "worst_red_code": 16,
+      "worst_red_layout": [
+        1,
+        2,
+        5,
+        6,
+        3,
+        4
+      ],
+      "avg_blue_vs_uniform720": 0.5022266393217362,
+      "blue_winrate_vs_red_pools": {
+        "LP_Full_Red": 0.44238264256715776,
+        "V1_Red": 0.45007060360449436,
+        "Uniform_720": 0.5022266393217362,
+        "Bot004_Spamton_Red": 0.44238264256715776,
+        "Bot021_Xuanwenjing_Red": 0.4486058517487844
+      }
+    },
+    {
+      "name": "Orbit16_Uniform_(16, 108, 703, 611)",
+      "support_codes": 4,
+      "v_blue_red_cap": 0.5490215122699738,
+      "blue_minimax_winrate": 0.45097848773002625,
+      "exploitability_vs_nash": 0.0,
+      "worst_red_code": 16,
+      "worst_red_layout": [
+        1,
+        2,
+        5,
+        6,
+        3,
+        4
+      ],
+      "avg_blue_vs_uniform720": 0.511594156589773,
+      "blue_winrate_vs_red_pools": {
+        "LP_Full_Red": 0.45097848773002625,
+        "V1_Red": 0.45913766708374026,
+        "Uniform_720": 0.5115941565897729,
+        "Bot004_Spamton_Red": 0.45097848773002625,
+        "Bot021_Xuanwenjing_Red": 0.45746174653371174
+      }
+    },
+    {
+      "name": "Bot004_Spamton_Blue",
+      "support_codes": 1,
+      "v_blue_red_cap": 0.5490419864654541,
+      "blue_minimax_winrate": 0.4509580135345459,
+      "exploitability_vs_nash": 2.047419548034668e-05,
+      "worst_red_code": 16,
+      "worst_red_layout": [
+        1,
+        2,
+        5,
+        6,
+        3,
+        4
+      ],
+      "avg_blue_vs_uniform720": 0.511594156589773,
+      "blue_winrate_vs_red_pools": {
+        "LP_Full_Red": 0.45097848773002625,
+        "V1_Red": 0.45913766708374026,
+        "Uniform_720": 0.5115941565897729,
+        "Bot004_Spamton_Red": 0.4509580135345459,
+        "Bot021_Xuanwenjing_Red": 0.4573297282059987
+      }
+    },
+    {
+      "name": "Bot021_Xuanwenjing_Blue",
+      "support_codes": 9,
+      "v_blue_red_cap": 0.5549335996309916,
+      "blue_minimax_winrate": 0.44506640036900835,
+      "exploitability_vs_nash": 0.0059120873610178926,
+      "worst_red_code": 108,
+      "worst_red_layout": [
+        1,
+        6,
+        4,
+        2,
+        3,
+        5
+      ],
+      "avg_blue_vs_uniform720": 0.5054708446810643,
+      "blue_winrate_vs_red_pools": {
+        "LP_Full_Red": 0.44508116841316225,
+        "V1_Red": 0.45297863475441935,
+        "Uniform_720": 0.5054708446810643,
+        "Bot004_Spamton_Red": 0.44509593645731615,
+        "Bot021_Xuanwenjing_Red": 0.451481982005967
+      }
+    }
+  ],
+  "red_truncation_audit": [
+    {
+      "k_orbits": 1,
+      "k_codes": 4,
+      "renorm": {
+        "name": "Red_Top1_Renorm",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        }
+      },
+      "reopt": {
+        "name": "Red_Top1_Reopt",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 2,
+      "k_codes": 8,
+      "renorm": {
+        "name": "Red_Top2_Renorm",
+        "support_codes": 4,
+        "v_red_minimax": 0.549021512269971,
+        "exploitability_vs_nash": 2.7755575615628914e-15,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588016,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699711,
+          "V1_Blue": 0.5576173574328397,
+          "Orbit16_Uniform": 0.5490215122699711,
+          "Uniform_720": 0.6019752530588016,
+          "Bot004_Spamton_Blue": 0.549021512269971,
+          "Bot021_Xuanwenjing_Blue": 0.554918831586835
+        }
+      },
+      "reopt": {
+        "name": "Red_Top2_Reopt",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 3,
+      "k_codes": 12,
+      "renorm": {
+        "name": "Red_Top3_Renorm",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699674,
+        "exploitability_vs_nash": 6.328271240363392e-15,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530587987,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699674,
+          "V1_Blue": 0.5576173574328365,
+          "Orbit16_Uniform": 0.5490215122699674,
+          "Uniform_720": 0.6019752530587988,
+          "Bot004_Spamton_Blue": 0.5490215122699674,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868314
+        }
+      },
+      "reopt": {
+        "name": "Red_Top3_Reopt",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 4,
+      "k_codes": 16,
+      "renorm": {
+        "name": "Red_Top4_Renorm",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699625,
+        "exploitability_vs_nash": 1.1213252548714081e-14,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530587951,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699625,
+          "V1_Blue": 0.5576173574328318,
+          "Orbit16_Uniform": 0.5490215122699625,
+          "Uniform_720": 0.6019752530587952,
+          "Bot004_Spamton_Blue": 0.5490215122699625,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868269
+        }
+      },
+      "reopt": {
+        "name": "Red_Top4_Reopt",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 5,
+      "k_codes": 20,
+      "renorm": {
+        "name": "Red_Top5_Renorm",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699575,
+        "exploitability_vs_nash": 1.6209256159527285e-14,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530587913,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699575,
+          "V1_Blue": 0.5576173574328273,
+          "Orbit16_Uniform": 0.5490215122699575,
+          "Uniform_720": 0.6019752530587914,
+          "Bot004_Spamton_Blue": 0.5490215122699575,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868219
+        }
+      },
+      "reopt": {
+        "name": "Red_Top5_Reopt",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 4,
+            "codes": [
+              4,
+              115,
+              715,
+              604
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 6,
+      "k_codes": 24,
+      "renorm": {
+        "name": "Red_Top6_Renorm",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699498,
+        "exploitability_vs_nash": 2.398081733190338e-14,
+        "worst_blue_code": 108,
+        "worst_blue_layout": [
+          1,
+          6,
+          4,
+          2,
+          3,
+          5
+        ],
+        "avg_vs_uniform720": 0.6019752530587849,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699498,
+          "V1_Blue": 0.5576173574328196,
+          "Orbit16_Uniform": 0.5490215122699498,
+          "Uniform_720": 0.6019752530587847,
+          "Bot004_Spamton_Blue": 0.5490215122699499,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868139
+        }
+      },
+      "reopt": {
+        "name": "Red_Top6_Reopt",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 4,
+            "codes": [
+              4,
+              115,
+              715,
+              604
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 54,
+            "codes": [
+              76,
+              113,
+              643,
+              606
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              3,
+              4
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 8,
+      "k_codes": 32,
+      "renorm": {
+        "name": "Red_Top8_Renorm",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699339,
+        "exploitability_vs_nash": 3.985700658404312e-14,
+        "worst_blue_code": 108,
+        "worst_blue_layout": [
+          1,
+          6,
+          4,
+          2,
+          3,
+          5
+        ],
+        "avg_vs_uniform720": 0.6019752530587714,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.549021512269934,
+          "V1_Blue": 0.5576173574328042,
+          "Orbit16_Uniform": 0.549021512269934,
+          "Uniform_720": 0.6019752530587713,
+          "Bot004_Spamton_Blue": 0.549021512269934,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315867981
+        }
+      },
+      "reopt": {
+        "name": "Red_Top8_Reopt",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 4,
+            "codes": [
+              4,
+              115,
+              715,
+              604
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 54,
+            "codes": [
+              76,
+              113,
+              643,
+              606
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              3,
+              4
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 28,
+            "codes": [
+              28,
+              117,
+              691,
+              602
+            ],
+            "layout": [
+              1,
+              3,
+              2,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 5,
+            "codes": [
+              5,
+              109,
+              714,
+              610
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              5,
+              4
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 10,
+      "k_codes": 40,
+      "renorm": {
+        "name": "Red_Top10_Renorm",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699176,
+        "exploitability_vs_nash": 5.617728504603292e-14,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530587569,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699176,
+          "V1_Blue": 0.5576173574327887,
+          "Orbit16_Uniform": 0.5490215122699176,
+          "Uniform_720": 0.601975253058757,
+          "Bot004_Spamton_Blue": 0.5490215122699176,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315867818
+        }
+      },
+      "reopt": {
+        "name": "Red_Top10_Reopt",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 4,
+            "codes": [
+              4,
+              115,
+              715,
+              604
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 54,
+            "codes": [
+              76,
+              113,
+              643,
+              606
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              3,
+              4
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 28,
+            "codes": [
+              28,
+              117,
+              691,
+              602
+            ],
+            "layout": [
+              1,
+              3,
+              2,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 5,
+            "codes": [
+              5,
+              109,
+              714,
+              610
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              5,
+              4
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 59,
+            "codes": [
+              89,
+              100,
+              630,
+              619
+            ],
+            "layout": [
+              1,
+              5,
+              4,
+              6,
+              3,
+              2
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 11,
+            "codes": [
+              11,
+              103,
+              708,
+              616
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              5,
+              3
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 12,
+      "k_codes": 48,
+      "renorm": {
+        "name": "Red_Top12_Renorm",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122698997,
+        "exploitability_vs_nash": 7.405187574249794e-14,
+        "worst_blue_code": 108,
+        "worst_blue_layout": [
+          1,
+          6,
+          4,
+          2,
+          3,
+          5
+        ],
+        "avg_vs_uniform720": 0.6019752530587406,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122698998,
+          "V1_Blue": 0.5576173574327719,
+          "Orbit16_Uniform": 0.5490215122698998,
+          "Uniform_720": 0.6019752530587406,
+          "Bot004_Spamton_Blue": 0.5490215122698998,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315867635
+        }
+      },
+      "reopt": {
+        "name": "Red_Top12_Reopt",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 4,
+            "codes": [
+              4,
+              115,
+              715,
+              604
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 54,
+            "codes": [
+              76,
+              113,
+              643,
+              606
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              3,
+              4
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 28,
+            "codes": [
+              28,
+              117,
+              691,
+              602
+            ],
+            "layout": [
+              1,
+              3,
+              2,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 5,
+            "codes": [
+              5,
+              109,
+              714,
+              610
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              5,
+              4
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 59,
+            "codes": [
+              89,
+              100,
+              630,
+              619
+            ],
+            "layout": [
+              1,
+              5,
+              4,
+              6,
+              3,
+              2
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 11,
+            "codes": [
+              11,
+              103,
+              708,
+              616
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              5,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 58,
+            "codes": [
+              88,
+              106,
+              631,
+              613
+            ],
+            "layout": [
+              1,
+              5,
+              4,
+              6,
+              2,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 57,
+            "codes": [
+              83,
+              101,
+              636,
+              618
+            ],
+            "layout": [
+              1,
+              5,
+              3,
+              6,
+              4,
+              2
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "blue_truncation_audit": [
+    {
+      "k_orbits": 1,
+      "k_codes": 4,
+      "renorm": {
+        "name": "Blue_Top1_Renorm",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        }
+      },
+      "reopt": {
+        "name": "Blue_Top1_Reopt",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 2,
+      "k_codes": 8,
+      "renorm": {
+        "name": "Blue_Top2_Renorm",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699765,
+        "blue_minimax_winrate": 0.45097848773002347,
+        "exploitability_vs_nash": 2.7755575615628914e-15,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.5115941565897697,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002347,
+          "V1_Red": 0.45913766708373727,
+          "Uniform_720": 0.5115941565897696,
+          "Bot004_Spamton_Red": 0.45097848773002347,
+          "Bot021_Xuanwenjing_Red": 0.4574617465337084
+        }
+      },
+      "reopt": {
+        "name": "Blue_Top2_Reopt",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 3,
+      "k_codes": 12,
+      "renorm": {
+        "name": "Blue_Top3_Renorm",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699801,
+        "blue_minimax_winrate": 0.4509784877300199,
+        "exploitability_vs_nash": 6.328271240363392e-15,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.5115941565897661,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.4509784877300199,
+          "V1_Red": 0.4591376670837337,
+          "Uniform_720": 0.5115941565897663,
+          "Bot004_Spamton_Red": 0.4509784877300199,
+          "Bot021_Xuanwenjing_Red": 0.45746174653370475
+        }
+      },
+      "reopt": {
+        "name": "Blue_Top3_Reopt",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 4,
+      "k_codes": 16,
+      "renorm": {
+        "name": "Blue_Top4_Renorm",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699844,
+        "blue_minimax_winrate": 0.4509784877300156,
+        "exploitability_vs_nash": 1.0658141036401503e-14,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.5115941565897619,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.4509784877300156,
+          "V1_Red": 0.4591376670837294,
+          "Uniform_720": 0.5115941565897619,
+          "Bot004_Spamton_Red": 0.4509784877300156,
+          "Bot021_Xuanwenjing_Red": 0.4574617465337003
+        }
+      },
+      "reopt": {
+        "name": "Blue_Top4_Reopt",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 5,
+      "k_codes": 20,
+      "renorm": {
+        "name": "Blue_Top5_Renorm",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699891,
+        "blue_minimax_winrate": 0.4509784877300109,
+        "exploitability_vs_nash": 1.532107773982716e-14,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.5115941565897572,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.4509784877300109,
+          "V1_Red": 0.4591376670837246,
+          "Uniform_720": 0.5115941565897572,
+          "Bot004_Spamton_Red": 0.4509784877300109,
+          "Bot021_Xuanwenjing_Red": 0.4574617465336954
+        }
+      },
+      "reopt": {
+        "name": "Blue_Top5_Reopt",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 4,
+            "codes": [
+              4,
+              115,
+              715,
+              604
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 6,
+      "k_codes": 24,
+      "renorm": {
+        "name": "Blue_Top6_Renorm",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699953,
+        "blue_minimax_winrate": 0.4509784877300047,
+        "exploitability_vs_nash": 2.1538326677728037e-14,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589751,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.4509784877300047,
+          "V1_Red": 0.45913766708371817,
+          "Uniform_720": 0.511594156589751,
+          "Bot004_Spamton_Red": 0.4509784877300047,
+          "Bot021_Xuanwenjing_Red": 0.4574617465336892
+        }
+      },
+      "reopt": {
+        "name": "Blue_Top6_Reopt",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 4,
+            "codes": [
+              4,
+              115,
+              715,
+              604
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 28,
+            "codes": [
+              28,
+              117,
+              691,
+              602
+            ],
+            "layout": [
+              1,
+              3,
+              2,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 8,
+      "k_codes": 32,
+      "renorm": {
+        "name": "Blue_Top8_Renorm",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122700096,
+        "blue_minimax_winrate": 0.4509784877299904,
+        "exploitability_vs_nash": 3.5860203695392556e-14,
+        "worst_red_code": 108,
+        "worst_red_layout": [
+          1,
+          6,
+          4,
+          2,
+          3,
+          5
+        ],
+        "avg_blue_vs_uniform720": 0.5115941565897353,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.4509784877299905,
+          "V1_Red": 0.45913766708370307,
+          "Uniform_720": 0.5115941565897353,
+          "Bot004_Spamton_Red": 0.4509784877299905,
+          "Bot021_Xuanwenjing_Red": 0.4574617465336742
+        }
+      },
+      "reopt": {
+        "name": "Blue_Top8_Reopt",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 4,
+            "codes": [
+              4,
+              115,
+              715,
+              604
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 28,
+            "codes": [
+              28,
+              117,
+              691,
+              602
+            ],
+            "layout": [
+              1,
+              3,
+              2,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 54,
+            "codes": [
+              76,
+              113,
+              643,
+              606
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              3,
+              4
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 51,
+            "codes": [
+              65,
+              98,
+              654,
+              621
+            ],
+            "layout": [
+              1,
+              4,
+              5,
+              6,
+              3,
+              2
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 10,
+      "k_codes": 40,
+      "renorm": {
+        "name": "Blue_Top10_Renorm",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122700259,
+        "blue_minimax_winrate": 0.45097848772997406,
+        "exploitability_vs_nash": 5.218048215738236e-14,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.5115941565897167,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848772997406,
+          "V1_Red": 0.45913766708368575,
+          "Uniform_720": 0.5115941565897167,
+          "Bot004_Spamton_Red": 0.45097848772997406,
+          "Bot021_Xuanwenjing_Red": 0.45746174653365723
+        }
+      },
+      "reopt": {
+        "name": "Blue_Top10_Reopt",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 4,
+            "codes": [
+              4,
+              115,
+              715,
+              604
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 28,
+            "codes": [
+              28,
+              117,
+              691,
+              602
+            ],
+            "layout": [
+              1,
+              3,
+              2,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 54,
+            "codes": [
+              76,
+              113,
+              643,
+              606
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              3,
+              4
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 51,
+            "codes": [
+              65,
+              98,
+              654,
+              621
+            ],
+            "layout": [
+              1,
+              4,
+              5,
+              6,
+              3,
+              2
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 22,
+            "codes": [
+              22,
+              84,
+              697,
+              635
+            ],
+            "layout": [
+              1,
+              2,
+              6,
+              5,
+              3,
+              4
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 59,
+            "codes": [
+              89,
+              100,
+              630,
+              619
+            ],
+            "layout": [
+              1,
+              5,
+              4,
+              6,
+              3,
+              2
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "k_orbits": 12,
+      "k_codes": 48,
+      "renorm": {
+        "name": "Blue_Top12_Renorm",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122700439,
+        "blue_minimax_winrate": 0.4509784877299561,
+        "exploitability_vs_nash": 7.016609515630989e-14,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.5115941565896975,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.4509784877299561,
+          "V1_Red": 0.4591376670836671,
+          "Uniform_720": 0.5115941565896975,
+          "Bot004_Spamton_Red": 0.4509784877299561,
+          "Bot021_Xuanwenjing_Red": 0.4574617465336389
+        }
+      },
+      "reopt": {
+        "name": "Blue_Top12_Reopt",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        },
+        "orbits": [
+          {
+            "orb": 16,
+            "codes": [
+              16,
+              108,
+              703,
+              611
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              3,
+              4
+            ],
+            "weight": 1.0
+          },
+          {
+            "orb": 17,
+            "codes": [
+              17,
+              102,
+              702,
+              617
+            ],
+            "layout": [
+              1,
+              2,
+              5,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 10,
+            "codes": [
+              10,
+              114,
+              709,
+              605
+            ],
+            "layout": [
+              1,
+              2,
+              4,
+              6,
+              3,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 55,
+            "codes": [
+              77,
+              107,
+              642,
+              612
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              4,
+              3
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 4,
+            "codes": [
+              4,
+              115,
+              715,
+              604
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 28,
+            "codes": [
+              28,
+              117,
+              691,
+              602
+            ],
+            "layout": [
+              1,
+              3,
+              2,
+              6,
+              4,
+              5
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 54,
+            "codes": [
+              76,
+              113,
+              643,
+              606
+            ],
+            "layout": [
+              1,
+              5,
+              2,
+              6,
+              3,
+              4
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 51,
+            "codes": [
+              65,
+              98,
+              654,
+              621
+            ],
+            "layout": [
+              1,
+              4,
+              5,
+              6,
+              3,
+              2
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 22,
+            "codes": [
+              22,
+              84,
+              697,
+              635
+            ],
+            "layout": [
+              1,
+              2,
+              6,
+              5,
+              3,
+              4
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 59,
+            "codes": [
+              89,
+              100,
+              630,
+              619
+            ],
+            "layout": [
+              1,
+              5,
+              4,
+              6,
+              3,
+              2
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 57,
+            "codes": [
+              83,
+              101,
+              636,
+              618
+            ],
+            "layout": [
+              1,
+              5,
+              3,
+              6,
+              4,
+              2
+            ],
+            "weight": 0.0
+          },
+          {
+            "orb": 2,
+            "codes": [
+              2,
+              91,
+              717,
+              628
+            ],
+            "layout": [
+              1,
+              2,
+              3,
+              5,
+              4,
+              6
+            ],
+            "weight": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "top40_red_orbs": [
+    16,
+    22,
+    2,
+    54,
+    4,
+    14,
+    28,
+    17,
+    10,
+    55,
+    5,
+    59,
+    11,
+    58,
+    57,
+    51,
+    44,
+    56,
+    37,
+    70,
+    76,
+    18,
+    48,
+    12,
+    32,
+    36,
+    50,
+    29,
+    8,
+    23,
+    20,
+    33,
+    64,
+    45,
+    77,
+    49,
+    42,
+    26,
+    71,
+    19
+  ],
+  "top40_blue_orbs": [
+    16,
+    2,
+    22,
+    55,
+    23,
+    28,
+    17,
+    10,
+    4,
+    54,
+    51,
+    59,
+    57,
+    44,
+    37,
+    18,
+    5,
+    12,
+    70,
+    11,
+    20,
+    58,
+    76,
+    56,
+    14,
+    36,
+    8,
+    64,
+    77,
+    50,
+    29,
+    32,
+    26,
+    45,
+    48,
+    42,
+    53,
+    49,
+    72,
+    33
+  ]
+}

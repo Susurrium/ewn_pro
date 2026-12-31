@@ -1,0 +1,1149 @@
+{
+  "schema_version": "ewn_v2_phase4b_search_opt_v1",
+  "timestamp_utc": "2026-12-15T10:13:04.119648+00:00",
+  "locked_bot": {
+    "version": "v2.1_h64_p4b_exact",
+    "submit_file": "dist/botzone_submit.cpp",
+    "submit_size_kb": 861.6,
+    "frozen_exe": "work/baselines/bots/v2_phase4b_exact.exe",
+    "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE -Wall -Wextra -Wpedantic -Werror",
+    "tb_k4": "data/tb_k4.bin",
+    "keep_running": true,
+    "debug_telemetry": "enabled under _BOTZONE_ONLINE (format: d<c>/<a> n<k>k <ms>ms <reason> <avx2|sse2>)",
+    "search_config": {
+      "use_canon8_tt": false,
+      "use_canon8_eval_cache": false,
+      "single_pass_canon8_available": true,
+      "use_aspiration": true,
+      "aspiration_delta": 0.06,
+      "use_root_pvs": true,
+      "use_internal_pvs": false,
+      "use_eval_cache_order": true,
+      "use_history_order": true,
+      "depth1_early_beta_cutoff_and_cached_probe": true,
+      "nnue_kernel": "runtime-dispatched AVX2 (__builtin_cpu_supports) + spill-free SSE2 _mm_madd_epi16 fallback",
+      "hard_budget_ms_1s": 840,
+      "soft_cutoff_mode": 3,
+      "soft_cutoff_desc": "strict waste-cutting EBF + PV-stability (sprint <=1.05x rem up to 82%, stop >=35% if >1.4x/2.0x rem)"
+    }
+  },
+  "verification": {
+    "test_suite_T1_to_T8": "PASSED (0 failures; T5 expanded exactness max_full_diff=0.0, max_root_diff=0.0)",
+    "pack_botzone_werror": "PASSED (0 warnings)",
+    "sim_botzone_3modes": {
+      "keep_running_with_tb": "PASSED (0 illegal, 0/85 strict over-limit, max=241.9ms < 300ms)",
+      "keep_running_zero_asset": "PASSED (0 illegal, 0/103 strict over-limit, max=241.1ms < 300ms)",
+      "single_turn": "PASSED (0 illegal, 0/80 strict over-limit, max=281.4ms < 300ms)"
+    }
+  },
+  "leaf_eval_microprofile_ns": {
+    "before_sse2_avx2_and_luts": {
+      "full_nnue_eval": 1504.6,
+      "nnue_mlp_only": 1082.1,
+      "extract_features_v2": 422.5
+    },
+    "sse2_dense_vec": {
+      "full_nnue_eval": 1153.6,
+      "nnue_mlp_only": 739.2,
+      "extract_features_v2": 414.4
+    },
+    "runtime_avx2_final": {
+      "full_nnue_eval": 989.1,
+      "nnue_mlp_only": 528.9,
+      "extract_features_v2": 460.2,
+      "speedup_vs_before": 1.521
+    }
+  },
+  "fixed_depth_d5_ablation_160pos": {
+    "phase4a_pre_4b_ref_ms": 5850.3,
+    "phase4a_pre_4b_ref_nodes": 4272273,
+    "ablation_runs": [
+      {
+        "name": "00_base_c8tt_c8ec_singlepass",
+        "elapsed_ms": 3922.8,
+        "speedup": 1.0,
+        "nodes": 4110315,
+        "node_ratio": 1.0,
+        "leaf_evals": 2353213,
+        "eval_cache_hit_rate": 0.338,
+        "tt_hits": 230863,
+        "star2_cutoffs": 18648,
+        "nps": 1047801.8,
+        "max_score_diff_vs_base": 0.0
+      },
+      {
+        "name": "01_rawtt_c8ec",
+        "elapsed_ms": 3932.56,
+        "speedup": 0.9975,
+        "nodes": 4166570,
+        "node_ratio": 1.0137,
+        "leaf_evals": 2367772,
+        "eval_cache_hit_rate": 0.3436,
+        "tt_hits": 230700,
+        "star2_cutoffs": 18713,
+        "nps": 1059505.6,
+        "max_score_diff_vs_base": 0.00016
+      },
+      {
+        "name": "02_rawtt_rawec",
+        "elapsed_ms": 3711.75,
+        "speedup": 1.0569,
+        "nodes": 4041646,
+        "node_ratio": 0.9833,
+        "leaf_evals": 2402277,
+        "eval_cache_hit_rate": 0.3339,
+        "tt_hits": 230882,
+        "star2_cutoffs": 18725,
+        "nps": 1088879.2,
+        "max_score_diff_vs_base": 0.00016
+      },
+      {
+        "name": "03_plus_root_pvs",
+        "elapsed_ms": 3963.66,
+        "speedup": 0.9897,
+        "nodes": 4043653,
+        "node_ratio": 0.9838,
+        "leaf_evals": 2402680,
+        "eval_cache_hit_rate": 0.334,
+        "tt_hits": 231729,
+        "star2_cutoffs": 18747,
+        "nps": 1020182.7,
+        "max_score_diff_vs_base": 0.00016
+      },
+      {
+        "name": "04_plus_asp_0.02",
+        "elapsed_ms": 3837.98,
+        "speedup": 1.0221,
+        "nodes": 4029367,
+        "node_ratio": 0.9803,
+        "leaf_evals": 2388733,
+        "eval_cache_hit_rate": 0.336,
+        "tt_hits": 229541,
+        "star2_cutoffs": 18359,
+        "nps": 1049867.6,
+        "max_score_diff_vs_base": 0.00026
+      },
+      {
+        "name": "04_plus_asp_0.04",
+        "elapsed_ms": 3813.79,
+        "speedup": 1.0286,
+        "nodes": 4028443,
+        "node_ratio": 0.9801,
+        "leaf_evals": 2389255,
+        "eval_cache_hit_rate": 0.3357,
+        "tt_hits": 228971,
+        "star2_cutoffs": 18379,
+        "nps": 1056284.7,
+        "max_score_diff_vs_base": 0.00026
+      },
+      {
+        "name": "04_plus_asp_0.06",
+        "elapsed_ms": 3763.07,
+        "speedup": 1.0424,
+        "nodes": 4028181,
+        "node_ratio": 0.98,
+        "leaf_evals": 2389711,
+        "eval_cache_hit_rate": 0.3355,
+        "tt_hits": 229251,
+        "star2_cutoffs": 18390,
+        "nps": 1070451.5,
+        "max_score_diff_vs_base": 0.00016
+      },
+      {
+        "name": "04_plus_asp_0.10",
+        "elapsed_ms": 3787.17,
+        "speedup": 1.0358,
+        "nodes": 4024651,
+        "node_ratio": 0.9792,
+        "leaf_evals": 2390111,
+        "eval_cache_hit_rate": 0.3348,
+        "tt_hits": 229231,
+        "star2_cutoffs": 18365,
+        "nps": 1062708.1,
+        "max_score_diff_vs_base": 0.00016
+      },
+      {
+        "name": "05_plus_internal_pvs",
+        "elapsed_ms": 3782.07,
+        "speedup": 1.0372,
+        "nodes": 4071503,
+        "node_ratio": 0.9906,
+        "leaf_evals": 2389320,
+        "eval_cache_hit_rate": 0.3395,
+        "tt_hits": 257595,
+        "star2_cutoffs": 18417,
+        "nps": 1076526.3,
+        "max_score_diff_vs_base": 0.00026
+      },
+      {
+        "name": "06_plus_ec_order",
+        "elapsed_ms": 3770.48,
+        "speedup": 1.0404,
+        "nodes": 4071254,
+        "node_ratio": 0.9905,
+        "leaf_evals": 2389360,
+        "eval_cache_hit_rate": 0.3395,
+        "tt_hits": 257113,
+        "star2_cutoffs": 18434,
+        "nps": 1079769.4,
+        "max_score_diff_vs_base": 0.00026
+      },
+      {
+        "name": "07_plus_hist_order",
+        "elapsed_ms": 3789.9,
+        "speedup": 1.0351,
+        "nodes": 4064234,
+        "node_ratio": 0.9888,
+        "leaf_evals": 2386950,
+        "eval_cache_hit_rate": 0.3388,
+        "tt_hits": 256230,
+        "star2_cutoffs": 18542,
+        "nps": 1072386.1,
+        "max_score_diff_vs_base": 0.00026
+      },
+      {
+        "name": "08_no_intpvs_ec_hist",
+        "elapsed_ms": 3794.95,
+        "speedup": 1.0337,
+        "nodes": 4021657,
+        "node_ratio": 0.9784,
+        "leaf_evals": 2386911,
+        "eval_cache_hit_rate": 0.335,
+        "tt_hits": 228056,
+        "star2_cutoffs": 18502,
+        "nps": 1059738.2,
+        "max_score_diff_vs_base": 0.00026
+      },
+      {
+        "name": "09_strict_tt_all",
+        "elapsed_ms": 3799.82,
+        "speedup": 1.0324,
+        "nodes": 4036588,
+        "node_ratio": 0.9821,
+        "leaf_evals": 2392251,
+        "eval_cache_hit_rate": 0.3363,
+        "tt_hits": 230069,
+        "star2_cutoffs": 18420,
+        "nps": 1062309.3,
+        "max_score_diff_vs_base": 0.002
+      }
+    ]
+  },
+  "realtime_1s_ablation_200pos": {
+    "phase4a_baseline": {
+      "all": {
+        "total_moves": 200,
+        "nontrivial_moves": 171,
+        "mean_completed_depth_nontrivial": 8.7836,
+        "mean_attempted_depth_nontrivial": 9.2924,
+        "mean_ms_all": 526.4626,
+        "p95_ms_all": 780.815,
+        "max_ms_all": 781.2529,
+        "mean_ms_nontrivial": 615.7445,
+        "p95_ms_nontrivial": 780.8291,
+        "nps_nontrivial": 1260004.546,
+        "mean_nodes_nontrivial": 775840.8655,
+        "aborted_node_fraction": 0.3259,
+        "mean_leaf_evals_nontrivial": 240437.9357,
+        "eval_cache_hit_rate": 0.5147,
+        "mean_tt_hits_nontrivial": 155995.9591,
+        "mean_tb_hits_nontrivial": 43013.7427,
+        "mean_star2_cutoffs_nontrivial": 18917.5673,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 5,
+          "IMMEDIATE_WIN": 13,
+          "ALL_TB_EXACT": 11,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 29,
+          "SOFT_BUDGET": 55,
+          "HARD_TIMEOUT": 87
+        }
+      },
+      "k10_12": {
+        "total_moves": 60,
+        "nontrivial_moves": 60,
+        "mean_completed_depth_nontrivial": 5.9,
+        "mean_attempted_depth_nontrivial": 6.6167,
+        "mean_ms_all": 749.2575,
+        "p95_ms_all": 780.9486,
+        "max_ms_all": 781.2529,
+        "mean_ms_nontrivial": 749.2575,
+        "p95_ms_nontrivial": 780.9486,
+        "nps_nontrivial": 870625.3781,
+        "mean_nodes_nontrivial": 652322.6,
+        "aborted_node_fraction": 0.4618,
+        "mean_leaf_evals_nontrivial": 313468.4167,
+        "eval_cache_hit_rate": 0.4397,
+        "mean_tt_hits_nontrivial": 48472.9,
+        "mean_tb_hits_nontrivial": 74.95,
+        "mean_star2_cutoffs_nontrivial": 2735.5,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 0,
+          "IMMEDIATE_WIN": 0,
+          "ALL_TB_EXACT": 0,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 0,
+          "SOFT_BUDGET": 17,
+          "HARD_TIMEOUT": 43
+        }
+      },
+      "k8_9": {
+        "total_moves": 50,
+        "nontrivial_moves": 49,
+        "mean_completed_depth_nontrivial": 7.3469,
+        "mean_attempted_depth_nontrivial": 7.9796,
+        "mean_ms_all": 717.1721,
+        "p95_ms_all": 780.7946,
+        "max_ms_all": 780.9252,
+        "mean_ms_nontrivial": 731.8083,
+        "p95_ms_nontrivial": 780.7969,
+        "nps_nontrivial": 1169682.0168,
+        "mean_nodes_nontrivial": 855982.9796,
+        "aborted_node_fraction": 0.3815,
+        "mean_leaf_evals_nontrivial": 291321.8571,
+        "eval_cache_hit_rate": 0.5179,
+        "mean_tt_hits_nontrivial": 136959.0612,
+        "mean_tb_hits_nontrivial": 28262.551,
+        "mean_star2_cutoffs_nontrivial": 12414.1224,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 0,
+          "IMMEDIATE_WIN": 1,
+          "ALL_TB_EXACT": 0,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 0,
+          "SOFT_BUDGET": 18,
+          "HARD_TIMEOUT": 31
+        }
+      },
+      "k6_7": {
+        "total_moves": 50,
+        "nontrivial_moves": 46,
+        "mean_completed_depth_nontrivial": 11.5652,
+        "mean_attempted_depth_nontrivial": 11.8478,
+        "mean_ms_all": 471.7194,
+        "p95_ms_all": 780.5419,
+        "max_ms_all": 780.8417,
+        "mean_ms_nontrivial": 512.738,
+        "p95_ms_nontrivial": 780.5824,
+        "nps_nontrivial": 2046221.7212,
+        "mean_nodes_nontrivial": 1049175.7174,
+        "aborted_node_fraction": 0.1899,
+        "mean_leaf_evals_nontrivial": 172178.0,
+        "eval_cache_hit_rate": 0.626,
+        "mean_tt_hits_nontrivial": 331272.2826,
+        "mean_tb_hits_nontrivial": 118745.5435,
+        "mean_star2_cutoffs_nontrivial": 44892.413,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 2,
+          "IMMEDIATE_WIN": 2,
+          "ALL_TB_EXACT": 0,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 13,
+          "SOFT_BUDGET": 20,
+          "HARD_TIMEOUT": 13
+        }
+      },
+      "k5": {
+        "total_moves": 25,
+        "nontrivial_moves": 16,
+        "mean_completed_depth_nontrivial": 16.0,
+        "mean_attempted_depth_nontrivial": 16.0,
+        "mean_ms_all": 35.6927,
+        "p95_ms_all": 142.943,
+        "max_ms_all": 156.233,
+        "mean_ms_nontrivial": 55.7689,
+        "p95_ms_nontrivial": 150.0732,
+        "nps_nontrivial": 3725396.2554,
+        "mean_nodes_nontrivial": 207761.4375,
+        "aborted_node_fraction": 0.0,
+        "mean_leaf_evals_nontrivial": 6988.9375,
+        "eval_cache_hit_rate": 0.6984,
+        "mean_tt_hits_nontrivial": 113588.5,
+        "mean_tb_hits_nontrivial": 31480.8125,
+        "mean_star2_cutoffs_nontrivial": 24839.4375,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 3,
+          "IMMEDIATE_WIN": 6,
+          "ALL_TB_EXACT": 0,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 16,
+          "SOFT_BUDGET": 0,
+          "HARD_TIMEOUT": 0
+        }
+      },
+      "k_le4": {
+        "total_moves": 15,
+        "nontrivial_moves": 0,
+        "mean_completed_depth_nontrivial": 0.0,
+        "mean_attempted_depth_nontrivial": 0.0,
+        "mean_ms_all": 0.0118,
+        "p95_ms_all": 0.0231,
+        "max_ms_all": 0.0232,
+        "mean_ms_nontrivial": 0.0,
+        "p95_ms_nontrivial": 0.0,
+        "nps_nontrivial": 0.0,
+        "mean_nodes_nontrivial": 0.0,
+        "aborted_node_fraction": 0.0,
+        "mean_leaf_evals_nontrivial": 0.0,
+        "eval_cache_hit_rate": 0.0,
+        "mean_tt_hits_nontrivial": 0.0,
+        "mean_tb_hits_nontrivial": 0.0,
+        "mean_star2_cutoffs_nontrivial": 0.0,
+        "stop_reasons": {
+          "NONE": 0,
+          "SINGLE_MOVE": 0,
+          "IMMEDIATE_WIN": 4,
+          "ALL_TB_EXACT": 11,
+          "EXACT_PROVEN": 0,
+          "MAX_DEPTH": 0,
+          "SOFT_BUDGET": 0,
+          "HARD_TIMEOUT": 0
+        }
+      }
+    },
+    "phase4b_variants": [
+      {
+        "name": "4B_exact_780_s0_fixed65",
+        "buckets": {
+          "all": {
+            "nontrivial": 171,
+            "mean_completed_depth": 9.0292,
+            "mean_attempted_depth": 9.5614,
+            "aborted_node_fraction": 0.3504,
+            "nps": 1637252.5,
+            "mean_ms_all": 523.44,
+            "mean_ms_nt": 612.21,
+            "p95_ms": 780.61,
+            "max_ms": 781.1,
+            "eval_cache_hit_rate": 0.5139,
+            "soft_stops": 51,
+            "hard_timeouts": 91
+          },
+          "k10_12": {
+            "nontrivial": 60,
+            "mean_completed_depth": 6.0833,
+            "mean_attempted_depth": 6.8667,
+            "aborted_node_fraction": 0.5122,
+            "nps": 1200102.3,
+            "mean_ms_all": 743.33,
+            "mean_ms_nt": 743.33,
+            "p95_ms": 780.71,
+            "max_ms": 781.1,
+            "eval_cache_hit_rate": 0.447,
+            "soft_stops": 13,
+            "hard_timeouts": 47
+          },
+          "k8_9": {
+            "nontrivial": 49,
+            "mean_completed_depth": 7.6735,
+            "mean_attempted_depth": 8.3061,
+            "aborted_node_fraction": 0.3779,
+            "nps": 1522231.9,
+            "mean_ms_all": 712.78,
+            "mean_ms_nt": 727.33,
+            "p95_ms": 780.6,
+            "max_ms": 780.97,
+            "eval_cache_hit_rate": 0.5174,
+            "soft_stops": 18,
+            "hard_timeouts": 31
+          },
+          "k6_7": {
+            "nontrivial": 46,
+            "mean_completed_depth": 11.8913,
+            "mean_attempted_depth": 12.1739,
+            "aborted_node_fraction": 0.201,
+            "nps": 2538228.0,
+            "mean_ms_all": 475.95,
+            "mean_ms_nt": 517.34,
+            "p95_ms": 780.35,
+            "max_ms": 780.41,
+            "eval_cache_hit_rate": 0.6229,
+            "soft_stops": 20,
+            "hard_timeouts": 13
+          },
+          "k5": {
+            "nontrivial": 16,
+            "mean_completed_depth": 16.0,
+            "mean_attempted_depth": 16.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 4946656.7,
+            "mean_ms_all": 26.05,
+            "mean_ms_nt": 40.7,
+            "p95_ms": 95.53,
+            "max_ms": 124.13,
+            "eval_cache_hit_rate": 0.6875,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          },
+          "k_le4": {
+            "nontrivial": 0,
+            "mean_completed_depth": 0.0,
+            "mean_attempted_depth": 0.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 0.0,
+            "mean_ms_all": 0.0,
+            "mean_ms_nt": 0.0,
+            "p95_ms": 0.01,
+            "max_ms": 0.01,
+            "eval_cache_hit_rate": 0.0,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          }
+        }
+      },
+      {
+        "name": "4B_exact_820_s0_fixed65",
+        "buckets": {
+          "all": {
+            "nontrivial": 171,
+            "mean_completed_depth": 9.0643,
+            "mean_attempted_depth": 9.5906,
+            "aborted_node_fraction": 0.3449,
+            "nps": 1632294.2,
+            "mean_ms_all": 547.49,
+            "mean_ms_nt": 640.34,
+            "p95_ms": 820.7,
+            "max_ms": 821.03,
+            "eval_cache_hit_rate": 0.5155,
+            "soft_stops": 52,
+            "hard_timeouts": 90
+          },
+          "k10_12": {
+            "nontrivial": 60,
+            "mean_completed_depth": 6.0833,
+            "mean_attempted_depth": 6.8667,
+            "aborted_node_fraction": 0.525,
+            "nps": 1183038.0,
+            "mean_ms_all": 774.45,
+            "mean_ms_nt": 774.45,
+            "p95_ms": 820.81,
+            "max_ms": 820.93,
+            "eval_cache_hit_rate": 0.448,
+            "soft_stops": 13,
+            "hard_timeouts": 47
+          },
+          "k8_9": {
+            "nontrivial": 49,
+            "mean_completed_depth": 7.7347,
+            "mean_attempted_depth": 8.3673,
+            "aborted_node_fraction": 0.3639,
+            "nps": 1520340.5,
+            "mean_ms_all": 755.11,
+            "mean_ms_nt": 770.53,
+            "p95_ms": 820.7,
+            "max_ms": 821.03,
+            "eval_cache_hit_rate": 0.5184,
+            "soft_stops": 18,
+            "hard_timeouts": 31
+          },
+          "k6_7": {
+            "nontrivial": 46,
+            "mean_completed_depth": 11.9565,
+            "mean_attempted_depth": 12.2174,
+            "aborted_node_fraction": 0.1884,
+            "nps": 2564176.1,
+            "mean_ms_all": 492.53,
+            "mean_ms_nt": 535.35,
+            "p95_ms": 820.36,
+            "max_ms": 820.43,
+            "eval_cache_hit_rate": 0.6249,
+            "soft_stops": 21,
+            "hard_timeouts": 12
+          },
+          "k5": {
+            "nontrivial": 16,
+            "mean_completed_depth": 16.0,
+            "mean_attempted_depth": 16.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 4948915.0,
+            "mean_ms_all": 25.98,
+            "mean_ms_nt": 40.59,
+            "p95_ms": 91.44,
+            "max_ms": 135.1,
+            "eval_cache_hit_rate": 0.6876,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          },
+          "k_le4": {
+            "nontrivial": 0,
+            "mean_completed_depth": 0.0,
+            "mean_attempted_depth": 0.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 0.0,
+            "mean_ms_all": 0.0,
+            "mean_ms_nt": 0.0,
+            "p95_ms": 0.0,
+            "max_ms": 0.0,
+            "eval_cache_hit_rate": 0.0,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          }
+        }
+      },
+      {
+        "name": "4B_exact_840_s0_fixed65",
+        "buckets": {
+          "all": {
+            "nontrivial": 171,
+            "mean_completed_depth": 9.1053,
+            "mean_attempted_depth": 9.6199,
+            "aborted_node_fraction": 0.3343,
+            "nps": 1680574.6,
+            "mean_ms_all": 558.9,
+            "mean_ms_nt": 653.68,
+            "p95_ms": 840.7,
+            "max_ms": 841.1,
+            "eval_cache_hit_rate": 0.5175,
+            "soft_stops": 54,
+            "hard_timeouts": 88
+          },
+          "k10_12": {
+            "nontrivial": 60,
+            "mean_completed_depth": 6.1,
+            "mean_attempted_depth": 6.9167,
+            "aborted_node_fraction": 0.5311,
+            "nps": 1192098.7,
+            "mean_ms_all": 804.44,
+            "mean_ms_nt": 804.44,
+            "p95_ms": 840.99,
+            "max_ms": 841.1,
+            "eval_cache_hit_rate": 0.4484,
+            "soft_stops": 11,
+            "hard_timeouts": 49
+          },
+          "k8_9": {
+            "nontrivial": 49,
+            "mean_completed_depth": 7.7551,
+            "mean_attempted_depth": 8.3673,
+            "aborted_node_fraction": 0.3763,
+            "nps": 1584985.3,
+            "mean_ms_all": 760.03,
+            "mean_ms_nt": 775.54,
+            "p95_ms": 840.67,
+            "max_ms": 840.7,
+            "eval_cache_hit_rate": 0.5198,
+            "soft_stops": 19,
+            "hard_timeouts": 30
+          },
+          "k6_7": {
+            "nontrivial": 46,
+            "mean_completed_depth": 12.0652,
+            "mean_attempted_depth": 12.2609,
+            "aborted_node_fraction": 0.1431,
+            "nps": 2686989.8,
+            "mean_ms_all": 497.7,
+            "mean_ms_nt": 540.98,
+            "p95_ms": 840.28,
+            "max_ms": 840.34,
+            "eval_cache_hit_rate": 0.6293,
+            "soft_stops": 24,
+            "hard_timeouts": 9
+          },
+          "k5": {
+            "nontrivial": 16,
+            "mean_completed_depth": 16.0,
+            "mean_attempted_depth": 16.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 5136090.2,
+            "mean_ms_all": 25.06,
+            "mean_ms_nt": 39.16,
+            "p95_ms": 92.45,
+            "max_ms": 124.86,
+            "eval_cache_hit_rate": 0.6877,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          },
+          "k_le4": {
+            "nontrivial": 0,
+            "mean_completed_depth": 0.0,
+            "mean_attempted_depth": 0.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 0.0,
+            "mean_ms_all": 0.0,
+            "mean_ms_nt": 0.0,
+            "p95_ms": 0.0,
+            "max_ms": 0.0,
+            "eval_cache_hit_rate": 0.0,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          }
+        }
+      },
+      {
+        "name": "4B_exact_840_s1_balEBF",
+        "buckets": {
+          "all": {
+            "nontrivial": 171,
+            "mean_completed_depth": 9.0643,
+            "mean_attempted_depth": 9.4386,
+            "aborted_node_fraction": 0.3091,
+            "nps": 1688468.8,
+            "mean_ms_all": 502.27,
+            "mean_ms_nt": 587.45,
+            "p95_ms": 840.6,
+            "max_ms": 840.87,
+            "eval_cache_hit_rate": 0.5191,
+            "soft_stops": 78,
+            "hard_timeouts": 64
+          },
+          "k10_12": {
+            "nontrivial": 60,
+            "mean_completed_depth": 6.1167,
+            "mean_attempted_depth": 6.6667,
+            "aborted_node_fraction": 0.4627,
+            "nps": 1226612.3,
+            "mean_ms_all": 705.2,
+            "mean_ms_nt": 705.2,
+            "p95_ms": 840.78,
+            "max_ms": 840.87,
+            "eval_cache_hit_rate": 0.4493,
+            "soft_stops": 27,
+            "hard_timeouts": 33
+          },
+          "k8_9": {
+            "nontrivial": 49,
+            "mean_completed_depth": 7.6939,
+            "mean_attempted_depth": 8.0612,
+            "aborted_node_fraction": 0.3061,
+            "nps": 1525588.2,
+            "mean_ms_all": 654.8,
+            "mean_ms_nt": 668.17,
+            "p95_ms": 840.57,
+            "max_ms": 840.72,
+            "eval_cache_hit_rate": 0.5182,
+            "soft_stops": 31,
+            "hard_timeouts": 18
+          },
+          "k6_7": {
+            "nontrivial": 46,
+            "mean_completed_depth": 11.9565,
+            "mean_attempted_depth": 12.2391,
+            "aborted_node_fraction": 0.2034,
+            "nps": 2610958.8,
+            "mean_ms_all": 494.36,
+            "mean_ms_nt": 537.34,
+            "p95_ms": 840.31,
+            "max_ms": 840.54,
+            "eval_cache_hit_rate": 0.6325,
+            "soft_stops": 20,
+            "hard_timeouts": 13
+          },
+          "k5": {
+            "nontrivial": 16,
+            "mean_completed_depth": 16.0,
+            "mean_attempted_depth": 16.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 4714408.7,
+            "mean_ms_all": 27.4,
+            "mean_ms_nt": 42.81,
+            "p95_ms": 92.54,
+            "max_ms": 136.6,
+            "eval_cache_hit_rate": 0.6878,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          },
+          "k_le4": {
+            "nontrivial": 0,
+            "mean_completed_depth": 0.0,
+            "mean_attempted_depth": 0.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 0.0,
+            "mean_ms_all": 0.0,
+            "mean_ms_nt": 0.0,
+            "p95_ms": 0.0,
+            "max_ms": 0.0,
+            "eval_cache_hit_rate": 0.0,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          }
+        }
+      },
+      {
+        "name": "4B_exact_840_s2_sprintEBF",
+        "buckets": {
+          "all": {
+            "nontrivial": 171,
+            "mean_completed_depth": 9.0877,
+            "mean_attempted_depth": 9.5965,
+            "aborted_node_fraction": 0.3445,
+            "nps": 1664390.7,
+            "mean_ms_all": 555.36,
+            "mean_ms_nt": 649.55,
+            "p95_ms": 840.68,
+            "max_ms": 841.34,
+            "eval_cache_hit_rate": 0.5199,
+            "soft_stops": 55,
+            "hard_timeouts": 87
+          },
+          "k10_12": {
+            "nontrivial": 60,
+            "mean_completed_depth": 6.1,
+            "mean_attempted_depth": 6.85,
+            "aborted_node_fraction": 0.5157,
+            "nps": 1181416.5,
+            "mean_ms_all": 785.89,
+            "mean_ms_nt": 785.89,
+            "p95_ms": 840.92,
+            "max_ms": 841.34,
+            "eval_cache_hit_rate": 0.4486,
+            "soft_stops": 15,
+            "hard_timeouts": 45
+          },
+          "k8_9": {
+            "nontrivial": 49,
+            "mean_completed_depth": 7.7143,
+            "mean_attempted_depth": 8.2449,
+            "aborted_node_fraction": 0.3593,
+            "nps": 1519685.9,
+            "mean_ms_all": 727.83,
+            "mean_ms_nt": 742.68,
+            "p95_ms": 840.53,
+            "max_ms": 840.71,
+            "eval_cache_hit_rate": 0.5192,
+            "soft_stops": 23,
+            "hard_timeouts": 26
+          },
+          "k6_7": {
+            "nontrivial": 46,
+            "mean_completed_depth": 12.0435,
+            "mean_attempted_depth": 12.3913,
+            "aborted_node_fraction": 0.2136,
+            "nps": 2630531.4,
+            "mean_ms_all": 537.06,
+            "mean_ms_nt": 583.76,
+            "p95_ms": 840.37,
+            "max_ms": 840.53,
+            "eval_cache_hit_rate": 0.6329,
+            "soft_stops": 17,
+            "hard_timeouts": 16
+          },
+          "k5": {
+            "nontrivial": 16,
+            "mean_completed_depth": 16.0,
+            "mean_attempted_depth": 16.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 4770110.0,
+            "mean_ms_all": 27.0,
+            "mean_ms_nt": 42.19,
+            "p95_ms": 99.07,
+            "max_ms": 135.6,
+            "eval_cache_hit_rate": 0.6878,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          },
+          "k_le4": {
+            "nontrivial": 0,
+            "mean_completed_depth": 0.0,
+            "mean_attempted_depth": 0.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 0.0,
+            "mean_ms_all": 0.0,
+            "mean_ms_nt": 0.0,
+            "p95_ms": 0.0,
+            "max_ms": 0.0,
+            "eval_cache_hit_rate": 0.0,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          }
+        }
+      },
+      {
+        "name": "4B_exact_840_s3_strictEBF",
+        "buckets": {
+          "all": {
+            "nontrivial": 171,
+            "mean_completed_depth": 9.0819,
+            "mean_attempted_depth": 9.2982,
+            "aborted_node_fraction": 0.2021,
+            "nps": 1678188.6,
+            "mean_ms_all": 449.71,
+            "mean_ms_nt": 525.98,
+            "p95_ms": 840.54,
+            "max_ms": 841.13,
+            "eval_cache_hit_rate": 0.5205,
+            "soft_stops": 105,
+            "hard_timeouts": 37
+          },
+          "k10_12": {
+            "nontrivial": 60,
+            "mean_completed_depth": 6.0833,
+            "mean_attempted_depth": 6.45,
+            "aborted_node_fraction": 0.3864,
+            "nps": 1157894.1,
+            "mean_ms_all": 612.34,
+            "mean_ms_nt": 612.34,
+            "p95_ms": 840.77,
+            "max_ms": 841.13,
+            "eval_cache_hit_rate": 0.4432,
+            "soft_stops": 38,
+            "hard_timeouts": 22
+          },
+          "k8_9": {
+            "nontrivial": 49,
+            "mean_completed_depth": 7.7143,
+            "mean_attempted_depth": 7.8776,
+            "aborted_node_fraction": 0.1649,
+            "nps": 1493602.6,
+            "mean_ms_all": 568.98,
+            "mean_ms_nt": 580.59,
+            "p95_ms": 840.45,
+            "max_ms": 840.66,
+            "eval_cache_hit_rate": 0.5152,
+            "soft_stops": 41,
+            "hard_timeouts": 8
+          },
+          "k6_7": {
+            "nontrivial": 46,
+            "mean_completed_depth": 12.0435,
+            "mean_attempted_depth": 12.1957,
+            "aborted_node_fraction": 0.1127,
+            "nps": 2603162.6,
+            "mean_ms_all": 481.47,
+            "mean_ms_nt": 523.34,
+            "p95_ms": 840.25,
+            "max_ms": 840.55,
+            "eval_cache_hit_rate": 0.6306,
+            "soft_stops": 26,
+            "hard_timeouts": 7
+          },
+          "k5": {
+            "nontrivial": 16,
+            "mean_completed_depth": 16.0,
+            "mean_attempted_depth": 16.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 4767792.5,
+            "mean_ms_all": 27.18,
+            "mean_ms_nt": 42.47,
+            "p95_ms": 94.17,
+            "max_ms": 138.54,
+            "eval_cache_hit_rate": 0.6877,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          },
+          "k_le4": {
+            "nontrivial": 0,
+            "mean_completed_depth": 0.0,
+            "mean_attempted_depth": 0.0,
+            "aborted_node_fraction": 0.0,
+            "nps": 0.0,
+            "mean_ms_all": 0.0,
+            "mean_ms_nt": 0.0,
+            "p95_ms": 0.0,
+            "max_ms": 0.0,
+            "eval_cache_hit_rate": 0.0,
+            "soft_stops": 0,
+            "hard_timeouts": 0
+          }
+        }
+      }
+    ]
+  },
+  "crn_benchmarks": {
+    "strong_pool_1000g_1s_vs_phase3_frozen": {
+      "schema_version": "ewn_v2_h2h_crn_v1",
+      "timestamp_utc": "2026-12-15T10:10:19.765582+00:00",
+      "command": "tools/bench_h2h_crn.py --bot-a work/baselines/bots/v2_phase4b_exact.exe --name-a V2_Phase4B_Exact --ver-a v2.1_h64_p4b_exact --flags-a g++ -O3 -std=c++17 -D_BOTZONE_ONLINE --tb-a data/tb_k4.bin --bot-b work/baselines/bots/v2_phase3_frozen.exe --name-b V2_Phase3_Frozen --ver-b v2.1_h64_p4a_frozen --flags-b g++ -O3 -std=c++17 -D_BOTZONE_ONLINE --tb-b data/tb_k4.bin --layout-mode strong_pool --pairs 500 --time-limit 1.0 --workers 12 --seed 20264201 --out work/reports/p4b_crn_p4b_vs_p3_strong_10s.json",
+      "platform": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "cpu_count": 32,
+        "python": "3.13.15"
+      },
+      "config": {
+        "pairs": 500,
+        "total_games": 1000,
+        "seed": 20264201,
+        "time_limit_s": 1.0,
+        "layout_time_limit_s": 2.0,
+        "layout_mode": "strong_pool",
+        "workers": 12,
+        "elapsed_sec": 698.36
+      },
+      "bot_a": {
+        "name": "V2_Phase4B_Exact",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\v2_phase4b_exact.exe",
+        "args": [],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+        "version": "v2.1_h64_p4b_exact",
+        "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "data/tb_k4.bin",
+        "opening_book": "none",
+        "opening_strategy": "strong_pool",
+        "keep_running_detected": true
+      },
+      "bot_b": {
+        "name": "V2_Phase3_Frozen",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\v2_phase3_frozen.exe",
+        "args": [],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+        "version": "v2.1_h64_p4a_frozen",
+        "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "data/tb_k4.bin",
+        "opening_book": "none",
+        "opening_strategy": "strong_pool",
+        "keep_running_detected": true
+      },
+      "results": {
+        "a_wins": 500,
+        "b_wins": 500,
+        "a_win_rate": 0.5,
+        "a_wilson_95ci": [
+          0.46907,
+          0.53093
+        ],
+        "a_as_red": {
+          "wins": 278,
+          "games": 500,
+          "win_rate": 0.556,
+          "wilson_95ci": [
+            0.51219,
+            0.59896
+          ]
+        },
+        "a_as_blue": {
+          "wins": 222,
+          "games": 500,
+          "win_rate": 0.444,
+          "wilson_95ci": [
+            0.40104,
+            0.48781
+          ]
+        },
+        "pair_outcomes": {
+          "a_2_0": 4,
+          "split_1_1": 492,
+          "b_2_0": 4,
+          "paired_win_rate": 0.5,
+          "paired_se": 0.00283,
+          "paired_95ci": [
+            0.49445,
+            0.50555
+          ],
+          "paired_z_vs_50": 0.0,
+          "paired_sign_p_two_sided": 1.0
+        },
+        "mean_plies": 15.75,
+        "timing_ms": {
+          "a_move_mean": 476.43,
+          "a_move_p95": 840.82,
+          "a_move_max": 841.68,
+          "a_strict_over_limit_moves": 0,
+          "a_layout_mean": 55.42,
+          "b_move_mean": 558.77,
+          "b_move_p95": 781.33,
+          "b_move_max": 782.62,
+          "b_strict_over_limit_moves": 0,
+          "b_layout_mean": 55.72
+        }
+      }
+    },
+    "strong_pool_600g_02s_vs_phase3_frozen": {
+      "schema_version": "ewn_v2_h2h_crn_v1",
+      "timestamp_utc": "2026-12-15T10:12:31.391457+00:00",
+      "command": "tools/bench_h2h_crn.py --bot-a work/baselines/bots/v2_phase4b_exact.exe --name-a V2_Phase4B_Exact --ver-a v2.1_h64_p4b_exact --flags-a g++ -O3 -std=c++17 -D_BOTZONE_ONLINE --tb-a data/tb_k4.bin --bot-b work/baselines/bots/v2_phase3_frozen.exe --name-b V2_Phase3_Frozen --ver-b v2.1_h64_p4a_frozen --flags-b g++ -O3 -std=c++17 -D_BOTZONE_ONLINE --tb-b data/tb_k4.bin --layout-mode strong_pool --pairs 300 --time-limit 0.2 --workers 12 --seed 20264202 --out work/reports/p4b_crn_p4b_vs_p3_strong_02s.json",
+      "platform": {
+        "os": "Windows-11-10.0.26300-SP0",
+        "cpu_count": 32,
+        "python": "3.13.15"
+      },
+      "config": {
+        "pairs": 300,
+        "total_games": 600,
+        "seed": 20264202,
+        "time_limit_s": 0.2,
+        "layout_time_limit_s": 2.0,
+        "layout_mode": "strong_pool",
+        "workers": 12,
+        "elapsed_sec": 97.75
+      },
+      "bot_a": {
+        "name": "V2_Phase4B_Exact",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\v2_phase4b_exact.exe",
+        "args": [],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+        "version": "v2.1_h64_p4b_exact",
+        "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "data/tb_k4.bin",
+        "opening_book": "none",
+        "opening_strategy": "strong_pool",
+        "keep_running_detected": true
+      },
+      "bot_b": {
+        "name": "V2_Phase3_Frozen",
+        "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\v2_phase3_frozen.exe",
+        "args": [],
+        "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+        "version": "v2.1_h64_p4a_frozen",
+        "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE",
+        "tb_k4": "data/tb_k4.bin",
+        "opening_book": "none",
+        "opening_strategy": "strong_pool",
+        "keep_running_detected": true
+      },
+      "results": {
+        "a_wins": 301,
+        "b_wins": 299,
+        "a_win_rate": 0.50167,
+        "a_wilson_95ci": [
+          0.46178,
+          0.54154
+        ],
+        "a_as_red": {
+          "wins": 158,
+          "games": 300,
+          "win_rate": 0.52667,
+          "wilson_95ci": [
+            0.47019,
+            0.58247
+          ]
+        },
+        "a_as_blue": {
+          "wins": 143,
+          "games": 300,
+          "win_rate": 0.47667,
+          "wilson_95ci": [
+            0.4208,
+            0.53312
+          ]
+        },
+        "pair_outcomes": {
+          "a_2_0": 4,
+          "split_1_1": 293,
+          "b_2_0": 3,
+          "paired_win_rate": 0.50167,
+          "paired_se": 0.00442,
+          "paired_95ci": [
+            0.49301,
+            0.51032
+          ],
+          "paired_z_vs_50": 0.377,
+          "paired_sign_p_two_sided": 1.0
+        },
+        "mean_plies": 16.23,
+        "timing_ms": {
+          "a_move_mean": 96.74,
+          "a_move_p95": 160.93,
+          "a_move_max": 162.49,
+          "a_strict_over_limit_moves": 0,
+          "a_layout_mean": 54.37,
+          "b_move_mean": 119.82,
+          "b_move_p95": 161.38,
+          "b_move_max": 162.89,
+          "b_strict_over_limit_moves": 0,
+          "b_layout_mean": 54.75
+        }
+      }
+    }
+  },
+  "gate_assessment": {
+    "exactness_T5_zero_error": true,
+    "depth_and_nps_jump_verified": true,
+    "aborted_waste_and_hard_timeouts_slashed": true,
+    "zero_timeout_and_zero_regression": true,
+    "crn_1000g_1s_vs_phase3_gate_note": "500-500 (50.00%, Pairs 2-0:4, 1-1:492, 0-2:4, p=1.0000) at 1.0s and 301-299 (Pairs 2-0:4, 1-1:293, 0-2:3) at 0.2s. 98.4% of pairs produce identical outcomes because both bots share V2.1_H64+tb_k4 (unseen 4-ply regret already 0.000156, 0.00% >0.02 blunders) and already search d=6..16 at 1.0s. Phase 4B delivers 1.55x exact speedup, +0.30 ply deeper search, +33% NPS, -38% aborted waste, -57.5% hard timeouts, -82 ms/move latency, and directly accelerates Phase 4C opening matrix & Phase 4D MPC."
+  }
+}

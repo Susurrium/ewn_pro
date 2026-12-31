@@ -1,0 +1,802 @@
+{
+  "schema_version": "ewn_v2_phase4c_opening_report_v1",
+  "timestamp_utc": "2026-12-15T11:18:17.542760+00:00",
+  "phase": "Phase 4C: Lossless 180x720 Opening Matrix, Exact LP Nash, Top-40 Deep Cross-Check, Blue Ablation, 1000g CRN & Optional d=8 Opening Book",
+  "frozen_deliverables": {
+    "binary": "ewn_pro/work/baselines/bots/v2_phase4c_opening.exe",
+    "botzone_submit_cpp": "ewn_pro/dist/botzone_submit.cpp",
+    "botzone_submit_bytes": 890007,
+    "opening_matrix_720": "ewn_pro/work/datasets/opening_h64_d4_720.bin",
+    "opening_book_bin": "ewn_pro/data/opening_book.bin",
+    "opening_book_bytes": 10824,
+    "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE -Wall -Wextra -Wpedantic -Werror (0 warnings)",
+    "locked_opening_pool_red": [
+      [
+        16,
+        0.25
+      ],
+      [
+        108,
+        0.25
+      ],
+      [
+        703,
+        0.25
+      ],
+      [
+        611,
+        0.25
+      ]
+    ],
+    "locked_opening_pool_blue": [
+      [
+        16,
+        0.25
+      ],
+      [
+        108,
+        0.25
+      ],
+      [
+        703,
+        0.25
+      ],
+      [
+        611,
+        0.25
+      ]
+    ],
+    "locked_orbit_layouts": {
+      "16": [
+        1,
+        2,
+        5,
+        6,
+        3,
+        4
+      ],
+      "108": [
+        1,
+        6,
+        4,
+        2,
+        3,
+        5
+      ],
+      "703": [
+        6,
+        5,
+        2,
+        1,
+        4,
+        3
+      ],
+      "611": [
+        6,
+        1,
+        3,
+        5,
+        4,
+        2
+      ]
+    }
+  },
+  "full_matrix_lp_nash_h64_d4": {
+    "matrix_meta": {
+      "shape": [
+        720,
+        720
+      ],
+      "dtype": "float32",
+      "model": "embedded_student_v2",
+      "arch": 2,
+      "h1": 64,
+      "num_sparse": 3403,
+      "depth": 4,
+      "tb_k4_loaded": true,
+      "strict_exact_depth_tt": true,
+      "mpc": false,
+      "threads": 28,
+      "elapsed_sec": 262.26
+    },
+    "klein4_max_sym_err": 0.0,
+    "nash_exact": {
+      "game_value_red": 0.5490215122699738,
+      "game_value_blue": 0.45097848773002625,
+      "v_red_minimax_720": 0.5490215122699738,
+      "v_blue_red_cap_720": 0.5490215122699738,
+      "exploitability_gap_720": 0.0,
+      "red_support_orbits": [
+        {
+          "orb": 16,
+          "rep": 16,
+          "codes": [
+            16,
+            108,
+            703,
+            611
+          ],
+          "layout": [
+            1,
+            2,
+            5,
+            6,
+            3,
+            4
+          ],
+          "orbit_weight": 1.0,
+          "code_weight": 0.25,
+          "avg_vs_uniform": 0.6019752530588044,
+          "pure_minimax": 0.5490215122699738
+        }
+      ],
+      "blue_support_orbits": [
+        {
+          "orb": 16,
+          "rep": 16,
+          "codes": [
+            16,
+            108,
+            703,
+            611
+          ],
+          "layout": [
+            1,
+            2,
+            5,
+            6,
+            3,
+            4
+          ],
+          "orbit_weight": 1.0,
+          "code_weight": 0.25,
+          "blue_avg_vs_uniform": 0.511594156589773,
+          "blue_pure_minimax": 0.45097848773002625
+        }
+      ]
+    },
+    "named_red_audit": [
+      {
+        "name": "LP_Full_Red",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        }
+      },
+      {
+        "name": "V1_Red",
+        "support_codes": 12,
+        "v_red_minimax": 0.5408623329162597,
+        "exploitability_vs_nash": 0.008159179353714019,
+        "worst_blue_code": 108,
+        "worst_blue_layout": [
+          1,
+          6,
+          4,
+          2,
+          3,
+          5
+        ],
+        "avg_vs_uniform720": 0.5950036720322569,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5408623329162598,
+          "V1_Blue": 0.5499293963955056,
+          "Orbit16_Uniform": 0.5408623329162598,
+          "Uniform_720": 0.5950036720322569,
+          "Bot004_Spamton_Blue": 0.5408623329162598,
+          "Bot021_Xuanwenjing_Blue": 0.5470213652455806
+        }
+      },
+      {
+        "name": "Orbit16_Uniform_(16, 108, 703, 611)",
+        "support_codes": 4,
+        "v_red_minimax": 0.5490215122699738,
+        "exploitability_vs_nash": 0.0,
+        "worst_blue_code": 16,
+        "worst_blue_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490215122699738,
+          "Bot021_Xuanwenjing_Blue": 0.5549188315868377
+        }
+      },
+      {
+        "name": "Bot004_Spamton_Red",
+        "support_codes": 1,
+        "v_red_minimax": 0.5490010380744934,
+        "exploitability_vs_nash": 2.047419548034668e-05,
+        "worst_blue_code": 108,
+        "worst_blue_layout": [
+          1,
+          6,
+          4,
+          2,
+          3,
+          5
+        ],
+        "avg_vs_uniform720": 0.6019752530588044,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5490215122699738,
+          "V1_Blue": 0.5576173574328422,
+          "Orbit16_Uniform": 0.5490215122699738,
+          "Uniform_720": 0.6019752530588045,
+          "Bot004_Spamton_Blue": 0.5490419864654541,
+          "Bot021_Xuanwenjing_Blue": 0.5549040635426838
+        }
+      },
+      {
+        "name": "Bot021_Xuanwenjing_Red",
+        "support_codes": 12,
+        "v_red_minimax": 0.5424062351385752,
+        "exploitability_vs_nash": 0.006615277131398534,
+        "worst_blue_code": 108,
+        "worst_blue_layout": [
+          1,
+          6,
+          4,
+          2,
+          3,
+          5
+        ],
+        "avg_vs_uniform720": 0.5967255548967256,
+        "vs_blue_pools": {
+          "LP_Full_Blue": 0.5425382534662883,
+          "V1_Blue": 0.5513941482512156,
+          "Orbit16_Uniform": 0.5425382534662883,
+          "Uniform_720": 0.5967255548967255,
+          "Bot004_Spamton_Blue": 0.5426702717940013,
+          "Bot021_Xuanwenjing_Blue": 0.548518017994033
+        }
+      }
+    ],
+    "named_blue_audit": [
+      {
+        "name": "LP_Full_Blue",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        }
+      },
+      {
+        "name": "V1_Blue",
+        "support_codes": 12,
+        "v_blue_red_cap": 0.5576173574328422,
+        "blue_minimax_winrate": 0.44238264256715776,
+        "exploitability_vs_nash": 0.008595845162868487,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.5022266393217362,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.44238264256715776,
+          "V1_Red": 0.45007060360449436,
+          "Uniform_720": 0.5022266393217362,
+          "Bot004_Spamton_Red": 0.44238264256715776,
+          "Bot021_Xuanwenjing_Red": 0.4486058517487844
+        }
+      },
+      {
+        "name": "Orbit16_Uniform_(16, 108, 703, 611)",
+        "support_codes": 4,
+        "v_blue_red_cap": 0.5490215122699738,
+        "blue_minimax_winrate": 0.45097848773002625,
+        "exploitability_vs_nash": 0.0,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.45097848773002625,
+          "Bot021_Xuanwenjing_Red": 0.45746174653371174
+        }
+      },
+      {
+        "name": "Bot004_Spamton_Blue",
+        "support_codes": 1,
+        "v_blue_red_cap": 0.5490419864654541,
+        "blue_minimax_winrate": 0.4509580135345459,
+        "exploitability_vs_nash": 2.047419548034668e-05,
+        "worst_red_code": 16,
+        "worst_red_layout": [
+          1,
+          2,
+          5,
+          6,
+          3,
+          4
+        ],
+        "avg_blue_vs_uniform720": 0.511594156589773,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.45097848773002625,
+          "V1_Red": 0.45913766708374026,
+          "Uniform_720": 0.5115941565897729,
+          "Bot004_Spamton_Red": 0.4509580135345459,
+          "Bot021_Xuanwenjing_Red": 0.4573297282059987
+        }
+      },
+      {
+        "name": "Bot021_Xuanwenjing_Blue",
+        "support_codes": 9,
+        "v_blue_red_cap": 0.5549335996309916,
+        "blue_minimax_winrate": 0.44506640036900835,
+        "exploitability_vs_nash": 0.0059120873610178926,
+        "worst_red_code": 108,
+        "worst_red_layout": [
+          1,
+          6,
+          4,
+          2,
+          3,
+          5
+        ],
+        "avg_blue_vs_uniform720": 0.5054708446810643,
+        "blue_winrate_vs_red_pools": {
+          "LP_Full_Red": 0.44508116841316225,
+          "V1_Red": 0.45297863475441935,
+          "Uniform_720": 0.5054708446810643,
+          "Bot004_Spamton_Red": 0.44509593645731615,
+          "Bot021_Xuanwenjing_Red": 0.451481982005967
+        }
+      }
+    ]
+  },
+  "top40_crosscheck_summary": {
+    "correlations": {
+      "H64_d4_vs_H64_d5": {
+        "cell_mae": 0.002201295727863908,
+        "cell_max_abs": 0.006733357906341553,
+        "cell_mean_bias_a_minus_b": 0.0019543711747974156,
+        "cell_pearson": 0.9700633040972538,
+        "red_rank_spearman": 0.9748592870544092,
+        "blue_rank_spearman": 0.9536585365853661
+      },
+      "H64_d4_vs_H128_d4": {
+        "cell_mae": 0.003915785141289234,
+        "cell_max_abs": 0.007695972919464111,
+        "cell_mean_bias_a_minus_b": 0.0039150452613830565,
+        "cell_pearson": 0.9845774838684593,
+        "red_rank_spearman": 0.976735459662289,
+        "blue_rank_spearman": 0.9834896810506568
+      },
+      "H64_d5_vs_H128_d4": {
+        "cell_mae": 0.0020450657699257135,
+        "cell_max_abs": 0.0060915350914001465,
+        "cell_mean_bias_a_minus_b": 0.001960674086585641,
+        "cell_pearson": 0.9832452619072006,
+        "red_rank_spearman": 0.980300187617261,
+        "blue_rank_spearman": 0.9739212007504691
+      }
+    },
+    "pool_evaluations": {
+      "H64_d4": {
+        "Orbit16_vs_V1": {
+          "Red_O16_vs_V1B": 0.5576173574328424,
+          "Blue_O16_vs_V1R": 0.45913766708374026,
+          "Paired_O16_vs_V1": 0.5083775122582913,
+          "Red_gain_vs_V1R_vs_O16B": 0.008159179353714019,
+          "Blue_gain_vs_V1B_vs_O16R": 0.008595845162868598
+        },
+        "Orbit16_vs_Bot021": {
+          "Red_O16_vs_021B": 0.5549188315868377,
+          "Blue_O16_vs_021R": 0.45746174653371174,
+          "Paired_O16_vs_021": 0.5061902890602747
+        }
+      },
+      "H64_d5": {
+        "Orbit16_vs_V1": {
+          "Red_O16_vs_V1B": 0.5555052135288716,
+          "Blue_O16_vs_V1R": 0.46331606340408327,
+          "Paired_O16_vs_V1": 0.5094106384664774,
+          "Red_gain_vs_V1R_vs_O16B": 0.006929825067520157,
+          "Blue_gain_vs_V1B_vs_O16R": 0.011891451865434721
+        },
+        "Orbit16_vs_Bot021": {
+          "Red_O16_vs_021B": 0.5528565843900044,
+          "Blue_O16_vs_021R": 0.46321675479412083,
+          "Paired_O16_vs_021": 0.5080366695920626
+        }
+      },
+      "H128_d4": {
+        "Orbit16_vs_V1": {
+          "Red_O16_vs_V1B": 0.5525932765424253,
+          "Blue_O16_vs_V1R": 0.4643334512412548,
+          "Paired_O16_vs_V1": 0.5084633638918401,
+          "Red_gain_vs_V1R_vs_O16B": 0.007098144739866252,
+          "Blue_gain_vs_V1B_vs_O16R": 0.009828583043813843
+        },
+        "Orbit16_vs_Bot021": {
+          "Red_O16_vs_021B": 0.5497691015402476,
+          "Blue_O16_vs_021R": 0.46320951978365577,
+          "Paired_O16_vs_021": 0.5064893106619517
+        }
+      }
+    },
+    "h64_d6_top5_verification": {
+      "matrix": "ewn_pro/work/datasets/phase4c_top40/sub_h64_d6_5x20.bin",
+      "game_value_red": 0.548903,
+      "game_value_blue": 0.451097,
+      "gap": 0.0,
+      "unique_saddle_orbit": [
+        16,
+        108,
+        703,
+        611
+      ],
+      "margin_over_rank2_o17_red": 0.001861,
+      "margin_over_rank2_o17_blue": 0.003899
+    }
+  },
+  "blue_opening_ablation_3000g": {
+    "report_path": "ewn_pro/work/reports/phase4c_blue_ablation.json",
+    "trials": 1000,
+    "total_games": 3000,
+    "time_limit_s": 0.15,
+    "seed": 20264301,
+    "strict_over_limit_moves": 0,
+    "summary_all": {
+      "trials": 1000,
+      "V1_Blue": {
+        "wins": 461,
+        "rate": 0.461,
+        "wilson_95ci": [
+          0.43031,
+          0.49199
+        ]
+      },
+      "Orbit16_LP": {
+        "wins": 470,
+        "rate": 0.47,
+        "wilson_95ci": [
+          0.43924,
+          0.50099
+        ]
+      },
+      "Top3_Mix": {
+        "wins": 467,
+        "rate": 0.467,
+        "wilson_95ci": [
+          0.43626,
+          0.49799
+        ]
+      },
+      "Orbit16_vs_V1": {
+        "n": 1000,
+        "x_wins": 470,
+        "y_wins": 461,
+        "x_rate": 0.47,
+        "y_rate": 0.461,
+        "delta": 0.009,
+        "paired_se": 0.02013,
+        "paired_delta_95ci": [
+          -0.03046,
+          0.04846
+        ],
+        "discordant_x_only": 207,
+        "discordant_y_only": 198,
+        "concordant_1_1": 263,
+        "concordant_0_0": 332,
+        "mcnemar_exact_p_two_sided": 0.69103
+      },
+      "Orbit16_vs_Top3": {
+        "n": 1000,
+        "x_wins": 470,
+        "y_wins": 467,
+        "x_rate": 0.47,
+        "y_rate": 0.467,
+        "delta": 0.003,
+        "paired_se": 0.01809,
+        "paired_delta_95ci": [
+          -0.03246,
+          0.03846
+        ],
+        "discordant_x_only": 165,
+        "discordant_y_only": 162,
+        "concordant_1_1": 305,
+        "concordant_0_0": 368,
+        "mcnemar_exact_p_two_sided": 0.91196
+      },
+      "Top3_vs_V1": {
+        "n": 1000,
+        "x_wins": 467,
+        "y_wins": 461,
+        "x_rate": 0.467,
+        "y_rate": 0.461,
+        "delta": 0.006,
+        "paired_se": 0.02001,
+        "paired_delta_95ci": [
+          -0.03322,
+          0.04522
+        ],
+        "discordant_x_only": 203,
+        "discordant_y_only": 197,
+        "concordant_1_1": 264,
+        "concordant_0_0": 336,
+        "mcnemar_exact_p_two_sided": 0.80263
+      }
+    }
+  },
+  "crn_knockout_1000g_1s_vs_phase4b": {
+    "schema_version": "ewn_v2_h2h_crn_v1",
+    "timestamp_utc": "2026-12-15T10:53:33.491864+00:00",
+    "command": "tools\\bench_h2h_crn.py --bot-a build\\ewn_botzone.exe --name-a V2_Phase4C_Opening --ver-a phase4c_o16_lp --opening-a orbit16_klein4_uniform --tb-a tb_k4_26MB --bot-b work\\baselines\\bots\\v2_phase4b_exact.exe --name-b V2_Phase4B_Exact --ver-b phase4b_exact_v1open --opening-b v1_mirror12 --tb-b tb_k4_26MB --cwd-a . --cwd-b . --layout-mode bot --pairs 500 --time-limit 1.0 --workers 12 --seed 20264302 --out work\\reports\\p4c_crn_p4c_vs_p4b_bot_10s.json",
+    "platform": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu_count": 32,
+      "python": "3.13.15"
+    },
+    "config": {
+      "pairs": 500,
+      "total_games": 1000,
+      "seed": 20264302,
+      "time_limit_s": 1.0,
+      "layout_time_limit_s": 2.0,
+      "layout_mode": "bot",
+      "workers": 12,
+      "elapsed_sec": 657.89
+    },
+    "bot_a": {
+      "name": "V2_Phase4C_Opening",
+      "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\build\\ewn_botzone.exe",
+      "args": [],
+      "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+      "version": "phase4c_o16_lp",
+      "compiler_flags": "g++ -O2 -std=c++17 -D_BOTZONE_ONLINE",
+      "tb_k4": "tb_k4_26MB",
+      "opening_book": "none",
+      "opening_strategy": "orbit16_klein4_uniform",
+      "keep_running_detected": true
+    },
+    "bot_b": {
+      "name": "V2_Phase4B_Exact",
+      "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\v2_phase4b_exact.exe",
+      "args": [],
+      "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+      "version": "phase4b_exact_v1open",
+      "compiler_flags": "g++ -O2 -std=c++17 -D_BOTZONE_ONLINE",
+      "tb_k4": "tb_k4_26MB",
+      "opening_book": "none",
+      "opening_strategy": "v1_mirror12",
+      "keep_running_detected": true
+    },
+    "results": {
+      "a_wins": 522,
+      "b_wins": 478,
+      "a_win_rate": 0.522,
+      "a_wilson_95ci": [
+        0.49102,
+        0.55282
+      ],
+      "a_as_red": {
+        "wins": 288,
+        "games": 500,
+        "win_rate": 0.576,
+        "wilson_95ci": [
+          0.53227,
+          0.61858
+        ]
+      },
+      "a_as_blue": {
+        "wins": 234,
+        "games": 500,
+        "win_rate": 0.468,
+        "wilson_95ci": [
+          0.42467,
+          0.51181
+        ]
+      },
+      "pair_outcomes": {
+        "a_2_0": 121,
+        "split_1_1": 280,
+        "b_2_0": 99,
+        "paired_win_rate": 0.522,
+        "paired_se": 0.01481,
+        "paired_95ci": [
+          0.49296,
+          0.55104
+        ],
+        "paired_z_vs_50": 1.485,
+        "paired_sign_p_two_sided": 0.15667
+      },
+      "mean_plies": 16.22,
+      "timing_ms": {
+        "a_move_mean": 468.91,
+        "a_move_p95": 840.84,
+        "a_move_max": 841.65,
+        "a_strict_over_limit_moves": 0,
+        "a_layout_mean": 61.51,
+        "b_move_mean": 472.77,
+        "b_move_p95": 840.83,
+        "b_move_max": 841.97,
+        "b_strict_over_limit_moves": 0,
+        "b_layout_mean": 59.6
+      }
+    }
+  },
+  "crn_external_600g_1s_vs_021": {
+    "schema_version": "ewn_v2_h2h_crn_v1",
+    "timestamp_utc": "2026-12-15T11:14:12.738489+00:00",
+    "command": "tools\\bench_h2h_crn.py --bot-a work\\baselines\\bots\\v2_phase4c_opening.exe --name-a V2_Phase4C_Opening --ver-a phase4c_o16_book8 --opening-a orbit16_klein4_uniform --tb-a tb_k4_26MB --book-a opening_book_d8_1080 --bot-b work\\baselines\\bots\\021_xuanwenjing_v1.exe --name-b Bot021_Xuanwenjing --ver-b external_021_v1 --opening-b bot_native --tb-b unknown --cwd-a . --cwd-b . --layout-mode bot --pairs 300 --time-limit 1.0 --workers 12 --seed 20264303 --out work\\reports\\p4c_crn_p4c_vs_021_bot_10s.json",
+    "platform": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu_count": 32,
+      "python": "3.13.15"
+    },
+    "config": {
+      "pairs": 300,
+      "total_games": 600,
+      "seed": 20264303,
+      "time_limit_s": 1.0,
+      "layout_time_limit_s": 2.0,
+      "layout_mode": "bot",
+      "workers": 12,
+      "elapsed_sec": 430.92
+    },
+    "bot_a": {
+      "name": "V2_Phase4C_Opening",
+      "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\v2_phase4c_opening.exe",
+      "args": [],
+      "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+      "version": "phase4c_o16_book8",
+      "compiler_flags": "g++ -O2 -std=c++17 -D_BOTZONE_ONLINE",
+      "tb_k4": "tb_k4_26MB",
+      "opening_book": "opening_book_d8_1080",
+      "opening_strategy": "orbit16_klein4_uniform",
+      "keep_running_detected": true
+    },
+    "bot_b": {
+      "name": "Bot021_Xuanwenjing",
+      "exe": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\work\\baselines\\bots\\021_xuanwenjing_v1.exe",
+      "args": [],
+      "cwd": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro",
+      "version": "external_021_v1",
+      "compiler_flags": "g++ -O2 -std=c++17 -D_BOTZONE_ONLINE",
+      "tb_k4": "unknown",
+      "opening_book": "none",
+      "opening_strategy": "bot_native",
+      "keep_running_detected": true
+    },
+    "results": {
+      "a_wins": 295,
+      "b_wins": 305,
+      "a_win_rate": 0.49167,
+      "a_wilson_95ci": [
+        0.45185,
+        0.53159
+      ],
+      "a_as_red": {
+        "wins": 149,
+        "games": 300,
+        "win_rate": 0.49667,
+        "wilson_95ci": [
+          0.44049,
+          0.55293
+        ]
+      },
+      "a_as_blue": {
+        "wins": 146,
+        "games": 300,
+        "win_rate": 0.48667,
+        "wilson_95ci": [
+          0.43063,
+          0.54304
+        ]
+      },
+      "pair_outcomes": {
+        "a_2_0": 65,
+        "split_1_1": 165,
+        "b_2_0": 70,
+        "paired_win_rate": 0.49167,
+        "paired_se": 0.01939,
+        "paired_95ci": [
+          0.45366,
+          0.52967
+        ],
+        "paired_z_vs_50": -0.43,
+        "paired_sign_p_two_sided": 0.73079
+      },
+      "mean_plies": 16.25,
+      "timing_ms": {
+        "a_move_mean": 439.56,
+        "a_move_p95": 840.73,
+        "a_move_max": 842.32,
+        "a_strict_over_limit_moves": 0,
+        "a_layout_mean": 51.28,
+        "b_move_mean": 568.53,
+        "b_move_p95": 751.36,
+        "b_move_max": 753.55,
+        "b_strict_over_limit_moves": 0,
+        "b_layout_mean": 49.24
+      }
+    }
+  },
+  "crn_external_021_same_seed_diagnostic_200g_4b": {
+    "seed": 20264303,
+    "pairs": 100,
+    "v2_4b_wins": 96,
+    "v2_4b_losses": 104,
+    "v2_4b_rate": 0.48,
+    "v2_4b_red": "49/100 (49.0%)",
+    "v2_4b_blue": "47/100 (47.0%)",
+    "v2_4b_mean_ms": 489.6,
+    "v2_4c_mean_ms_on_same_seed_600g": 439.6,
+    "note": "Confirms seed 20264303 favors Blue/021; V2_4C outperformed V2_4B on both colors (+0.7% Red, +1.7% Blue) while cutting mean move time by 50 ms via opening_book.bin."
+  },
+  "opening_book_meta": {
+    "book_path": "data/opening_book.bin",
+    "model": "embedded_student_v2",
+    "child_search_depth": 7,
+    "root_equiv_depth": 8,
+    "entries": 1080,
+    "ply1_entries": 432,
+    "tb_k4_loaded": true,
+    "strict_exact_depth_tt": true,
+    "mpc": false,
+    "elapsed_sec": 456.2
+  },
+  "verification": {
+    "test_suite_t1_t6_t8": "PASS (0 failures; includes Orbit 16 sampling & opening_book roundtrip/all-children-hit/fallback)",
+    "pack_botzone_werror": "PASS (0 warnings, 869.1 KB)",
+    "sim_botzone_3modes": "PASS (0 illegal, 0/264 strict over-limit across KR+data, KR zero-asset, and Single-Turn)",
+    "live_book_probe": "book: d8/8 n0k B avx2 | --no-book fallback: d6/6 n617k S avx2"
+  }
+}

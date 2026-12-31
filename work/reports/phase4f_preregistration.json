@@ -1,0 +1,59 @@
+{
+  "schema_version": "ewn_v2_phase4f_preregistration_v1",
+  "preregistered_utc": "2026-12-15T14:39:55.041182+00:00",
+  "candidate_bot": {
+    "name": "V2_Final_Submit",
+    "version": "v2.1_h64_final_p4f",
+    "source_file": "dist/botzone_submit.cpp",
+    "source_sha256": "90ce38dde596e18d0636cda53a25b5eabd788ff4bb57f547088b0c9030798e78",
+    "source_bytes": 904165,
+    "compiled_exe": "work/baselines/bots/v2_final_submit.exe",
+    "exe_sha256": "3e85400b5c2d295cccd52478243ef21ff5a559bfe1635c3691bb4fe2c38c004e",
+    "compiler_flags": "g++ -O3 -std=c++17 -D_BOTZONE_ONLINE -Wall -Wextra -Wpedantic -Werror",
+    "tb_k4": "data/tb_k4.bin",
+    "opening_book": "data/opening_book.bin",
+    "opening_strategy": "Orbit16_Nash_Uniform4 (16/108/703/611) + k>=10 d8 book",
+    "use_mpc": false,
+    "keep_running": true
+  },
+  "preregistered_matches": [
+    {
+      "id": "vs_v1",
+      "opponent": "V1_botzone",
+      "exe": "work/baselines/bots/v1_botzone.exe",
+      "pairs": 500,
+      "games": 1000,
+      "time_limit_s": 1.0,
+      "layout_mode": "bot",
+      "seed": 20264601,
+      "workers": 12,
+      "out": "work/reports/p4f_crn_final_vs_v1_10s.json"
+    },
+    {
+      "id": "vs_004",
+      "opponent": "004_spamton_v7",
+      "exe": "work/baselines/bots/004_spamton_v7.exe",
+      "pairs": 500,
+      "games": 1000,
+      "time_limit_s": 1.0,
+      "layout_mode": "bot",
+      "seed": 20264602,
+      "workers": 12,
+      "out": "work/reports/p4f_crn_final_vs_004_10s.json"
+    },
+    {
+      "id": "vs_021",
+      "opponent": "021_xuanwenjing_v1",
+      "exe": "work/baselines/bots/021_xuanwenjing_v1.exe",
+      "pairs": 500,
+      "games": 1000,
+      "time_limit_s": 1.0,
+      "layout_mode": "bot",
+      "seed": 20264603,
+      "workers": 12,
+      "out": "work/reports/p4f_crn_final_vs_021_10s.json"
+    }
+  ],
+  "total_preregistered_games": 3000,
+  "rules": "Fixed sample sizes and pre-registered seeds locked prior to execution; no peeking, no early stopping, no seed re-selection; report Wilson 95% CI, paired 95% CI, exact two-sided sign test p, Red/Blue breakdown, and strict 0ms-grace >1000ms timeouts."
+}

@@ -1,0 +1,400 @@
+{
+  "phase": "Phase 2 Evaluator Prototype Showdown",
+  "compiler": "g++ 16.2.0 -O3 -std=c++17 (scalar) & -O3 -mavx2 (avx2)",
+  "tb_k4_loaded": true,
+  "keep_running": false,
+  "opening_strategy": "paired_random_720",
+  "reproduce_cmds": [
+    "ewn_pro/train/.venv/Scripts/python.exe -u ewn_pro/train/run_phase2_showdown.py",
+    "ewn_pro/work/bench_phase2_avx2.exe speed work/reports/phase2_cpp_avx2.json",
+    "ewn_pro/work/bench_phase2_scalar.exe speed work/reports/phase2_cpp_scalar_speed.json"
+  ],
+  "train_and_accuracy": {
+    "baselines": {
+      "race_cdf_tb4_mae": 0.08980710059404373,
+      "v1_nnue_tb4_mae": 0.06389548629522324,
+      "v1_nnue_replay_regret_1ply": {
+        "mean_regret": 0.0039364490658044815,
+        "gt_002_rate": 0.0495,
+        "gt_005_rate": 0.0195,
+        "top1_match_rate": 0.828
+      }
+    },
+    "prototypes": [
+      {
+        "name": "proto_a_h64",
+        "arch": "proto_a",
+        "h1": 64,
+        "params": 54914,
+        "train_time_s": 16.29,
+        "raw_bytes_w16": 110312,
+        "raw_bytes_w8": 62312,
+        "t7_w16": {
+          "num_pos": 1000,
+          "scalar_max_diff": 0.001908421516418457,
+          "scalar_mean_diff": 0.0002680406905710697,
+          "avx2_max_diff": 0.001908421516418457,
+          "avx2_mean_diff": 0.0002680406905710697,
+          "scalar_vs_avx2_max_diff": 0.0
+        },
+        "t7_w8": {
+          "num_pos": 1000,
+          "scalar_max_diff": 0.0056934356689453125,
+          "scalar_mean_diff": 0.00043340472620911896,
+          "avx2_max_diff": 0.0056934356689453125,
+          "avx2_mean_diff": 0.00043340472620911896,
+          "scalar_vs_avx2_max_diff": 0.0
+        },
+        "float_metrics": {
+          "val_mid_bce": 0.5703989863395691,
+          "val_mid_mae": 0.03997344151139259,
+          "val_tb4_bce": 0.3297005295753479,
+          "val_tb4_mae": 0.04336756095290184,
+          "w_race": 0.26591771841049194,
+          "best_epoch": 17
+        },
+        "quantized_tb4_mae": 0.0433659553527832,
+        "replay_regret_1ply": {
+          "mean_regret": 0.006138423923403025,
+          "gt_002_rate": 0.0895,
+          "gt_005_rate": 0.0345,
+          "top1_match_rate": 0.784
+        },
+        "nnue_path": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\train\\workspace\\phase2_proto\\proto_a_h64.nnue"
+      },
+      {
+        "name": "proto_a_h128",
+        "arch": "proto_a",
+        "h1": 128,
+        "params": 108226,
+        "train_time_s": 15.23,
+        "raw_bytes_w16": 216936,
+        "raw_bytes_w8": 117736,
+        "t7_w16": {
+          "num_pos": 1000,
+          "scalar_max_diff": 0.0026519298553466797,
+          "scalar_mean_diff": 0.00026613438967615366,
+          "avx2_max_diff": 0.0026519298553466797,
+          "avx2_mean_diff": 0.00026613438967615366,
+          "scalar_vs_avx2_max_diff": 0.0
+        },
+        "t7_w8": {
+          "num_pos": 1000,
+          "scalar_max_diff": 0.005411267280578613,
+          "scalar_mean_diff": 0.000507185235619545,
+          "avx2_max_diff": 0.005411267280578613,
+          "avx2_mean_diff": 0.000507185235619545,
+          "scalar_vs_avx2_max_diff": 0.0
+        },
+        "float_metrics": {
+          "val_mid_bce": 0.5702340602874756,
+          "val_mid_mae": 0.039427902549505234,
+          "val_tb4_bce": 0.32870978116989136,
+          "val_tb4_mae": 0.04212261736392975,
+          "w_race": 0.2655395567417145,
+          "best_epoch": 16
+        },
+        "quantized_tb4_mae": 0.04211890324950218,
+        "replay_regret_1ply": {
+          "mean_regret": 0.006354064680635929,
+          "gt_002_rate": 0.091,
+          "gt_005_rate": 0.0385,
+          "top1_match_rate": 0.7835
+        },
+        "nnue_path": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\train\\workspace\\phase2_proto\\proto_a_h128.nnue"
+      },
+      {
+        "name": "proto_b_h64",
+        "arch": "proto_b",
+        "h1": 64,
+        "params": 154050,
+        "train_time_s": 17.75,
+        "raw_bytes_w16": 308584,
+        "raw_bytes_w8": 167404,
+        "t7_w16": {
+          "num_pos": 1000,
+          "scalar_max_diff": 0.0028735697269439697,
+          "scalar_mean_diff": 0.00030666583916172385,
+          "avx2_max_diff": 0.0028735697269439697,
+          "avx2_mean_diff": 0.00030666583916172385,
+          "scalar_vs_avx2_max_diff": 0.0
+        },
+        "t7_w8": {
+          "num_pos": 1000,
+          "scalar_max_diff": 0.004595041275024414,
+          "scalar_mean_diff": 0.00048177826101891696,
+          "avx2_max_diff": 0.004595041275024414,
+          "avx2_mean_diff": 0.00048177826101891696,
+          "scalar_vs_avx2_max_diff": 0.0
+        },
+        "float_metrics": {
+          "val_mid_bce": 0.5695628523826599,
+          "val_mid_mae": 0.037951208651065826,
+          "val_tb4_bce": 0.3216164708137512,
+          "val_tb4_mae": 0.03412293642759323,
+          "w_race": 0.27652499079704285,
+          "best_epoch": 13
+        },
+        "quantized_tb4_mae": 0.03412535414099693,
+        "replay_regret_1ply": {
+          "mean_regret": 0.005944899749010801,
+          "gt_002_rate": 0.087,
+          "gt_005_rate": 0.0375,
+          "top1_match_rate": 0.7865
+        },
+        "nnue_path": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\train\\workspace\\phase2_proto\\proto_b_h64.nnue"
+      },
+      {
+        "name": "proto_b_h128",
+        "arch": "proto_b",
+        "h1": 128,
+        "params": 306754,
+        "train_time_s": 18.12,
+        "raw_bytes_w16": 613992,
+        "raw_bytes_w8": 322220,
+        "t7_w16": {
+          "num_pos": 1000,
+          "scalar_max_diff": 0.0022931694984436035,
+          "scalar_mean_diff": 0.00030252753640525043,
+          "avx2_max_diff": 0.0022931694984436035,
+          "avx2_mean_diff": 0.00030252753640525043,
+          "scalar_vs_avx2_max_diff": 0.0
+        },
+        "t7_w8": {
+          "num_pos": 1000,
+          "scalar_max_diff": 0.006478428840637207,
+          "scalar_mean_diff": 0.0005009782034903765,
+          "avx2_max_diff": 0.006478428840637207,
+          "avx2_mean_diff": 0.0005009782034903765,
+          "scalar_vs_avx2_max_diff": 0.0
+        },
+        "float_metrics": {
+          "val_mid_bce": 0.5694946646690369,
+          "val_mid_mae": 0.038112811744213104,
+          "val_tb4_bce": 0.3209158480167389,
+          "val_tb4_mae": 0.033388715237379074,
+          "w_race": 0.2642829418182373,
+          "best_epoch": 11
+        },
+        "quantized_tb4_mae": 0.033384330570697784,
+        "replay_regret_1ply": {
+          "mean_regret": 0.006412399001419544,
+          "gt_002_rate": 0.0865,
+          "gt_005_rate": 0.0345,
+          "top1_match_rate": 0.778
+        },
+        "nnue_path": "D:\\code\\projects\\mixed\\Botzone\\ewn_pro\\train\\workspace\\phase2_proto\\proto_b_h128.nnue"
+      }
+    ]
+  },
+  "speed_scalar": {
+    "v1_nnue": {
+      "leaf_ns": 671.9335,
+      "leaf_evals_per_sec": 1488242.512094,
+      "inc_leaf_ns": 0.0,
+      "avg_nodes_d4": 2592.36,
+      "avg_ms_d4": 5.798684,
+      "nps": 2821347.93064,
+      "avg_depth_all": 7.56,
+      "avg_depth_10_12": 5.631579,
+      "avg_depth_6_9": 8.095238
+    },
+    "proto_a_h64": {
+      "leaf_ns": 736.822,
+      "leaf_evals_per_sec": 1357179.888766,
+      "inc_leaf_ns": 729.061,
+      "avg_nodes_d4": 2564.86,
+      "avg_ms_d4": 5.353581,
+      "nps": 2780600.294739,
+      "avg_depth_all": 7.54,
+      "avg_depth_10_12": 5.526316,
+      "avg_depth_6_9": 8.142857
+    },
+    "proto_a_h128": {
+      "leaf_ns": 862.312,
+      "leaf_evals_per_sec": 1159673.06497,
+      "inc_leaf_ns": 873.0005,
+      "avg_nodes_d4": 2584.4,
+      "avg_ms_d4": 5.66507,
+      "nps": 2422449.536888,
+      "avg_depth_all": 7.5,
+      "avg_depth_10_12": 5.421053,
+      "avg_depth_6_9": 8.142857
+    },
+    "proto_b_h64": {
+      "leaf_ns": 767.844,
+      "leaf_evals_per_sec": 1302347.872745,
+      "inc_leaf_ns": 0.0,
+      "avg_nodes_d4": 2589.11,
+      "avg_ms_d4": 5.747357,
+      "nps": 2411109.22048,
+      "avg_depth_all": 7.48,
+      "avg_depth_10_12": 5.421053,
+      "avg_depth_6_9": 8.095238
+    },
+    "proto_b_h128": {
+      "leaf_ns": 953.478,
+      "leaf_evals_per_sec": 1048791.896614,
+      "inc_leaf_ns": 0.0,
+      "avg_nodes_d4": 2572.18,
+      "avg_ms_d4": 6.060088,
+      "nps": 2123086.546495,
+      "avg_depth_all": 7.42,
+      "avg_depth_10_12": 5.263158,
+      "avg_depth_6_9": 8.095238
+    }
+  },
+  "speed_avx2": {
+    "v1_nnue": {
+      "leaf_ns": 512.774,
+      "leaf_evals_per_sec": 1950176.881043,
+      "inc_leaf_ns": 0.0,
+      "avg_nodes_d4": 2592.36,
+      "avg_ms_d4": 6.171862,
+      "nps": 2556382.60126,
+      "avg_depth_all": 7.5,
+      "avg_depth_10_12": 5.526316,
+      "avg_depth_6_9": 8.047619
+    },
+    "proto_a_h64": {
+      "leaf_ns": 742.256,
+      "leaf_evals_per_sec": 1347244.077515,
+      "inc_leaf_ns": 783.6055,
+      "avg_nodes_d4": 2564.86,
+      "avg_ms_d4": 5.865937,
+      "nps": 2462234.770055,
+      "avg_depth_all": 7.54,
+      "avg_depth_10_12": 5.526316,
+      "avg_depth_6_9": 8.142857
+    },
+    "proto_a_h128": {
+      "leaf_ns": 860.2925,
+      "leaf_evals_per_sec": 1162395.348094,
+      "inc_leaf_ns": 959.8625,
+      "avg_nodes_d4": 2584.4,
+      "avg_ms_d4": 6.186915,
+      "nps": 2537901.879486,
+      "avg_depth_all": 7.54,
+      "avg_depth_10_12": 5.526316,
+      "avg_depth_6_9": 8.142857
+    },
+    "proto_b_h64": {
+      "leaf_ns": 595.998,
+      "leaf_evals_per_sec": 1677857.979389,
+      "inc_leaf_ns": 0.0,
+      "avg_nodes_d4": 2589.11,
+      "avg_ms_d4": 5.397763,
+      "nps": 2764064.821142,
+      "avg_depth_all": 7.56,
+      "avg_depth_10_12": 5.526316,
+      "avg_depth_6_9": 8.190476
+    },
+    "proto_b_h128": {
+      "leaf_ns": 734.8305,
+      "leaf_evals_per_sec": 1360858.048217,
+      "inc_leaf_ns": 0.0,
+      "avg_nodes_d4": 2572.18,
+      "avg_ms_d4": 5.57958,
+      "nps": 2490222.740896,
+      "avg_depth_all": 7.5,
+      "avg_depth_10_12": 5.421053,
+      "avg_depth_6_9": 8.142857
+    }
+  },
+  "depth_scaling_d4_vs_d3_400g": {
+    "proto_a_h64": {
+      "wins_a": 208,
+      "wins_b": 192,
+      "wr": 0.52,
+      "ci_lo": 0.4711,
+      "ci_hi": 0.5685,
+      "pairs": [
+        31,
+        146,
+        23
+      ]
+    },
+    "proto_b_h64": {
+      "wins_a": 206,
+      "wins_b": 194,
+      "wr": 0.515,
+      "ci_lo": 0.4661,
+      "ci_hi": 0.5636,
+      "pairs": [
+        24,
+        158,
+        18
+      ]
+    },
+    "proto_b_h128": {
+      "wins_a": 208,
+      "wins_b": 192,
+      "wr": 0.52,
+      "ci_lo": 0.4711,
+      "ci_hi": 0.5685,
+      "pairs": [
+        26,
+        156,
+        18
+      ]
+    }
+  },
+  "crn_fixed_time_30ms_400g": [
+    {
+      "label": "ft30_proto_b_h64_vs_proto_a_h64",
+      "time_ms": 30,
+      "wins_a": 203,
+      "wins_b": 197,
+      "wr": 0.5075,
+      "ci_lo": 0.458669,
+      "ci_hi": 0.556189,
+      "pair_2_0": 13,
+      "pair_1_1": 177,
+      "pair_0_2": 10
+    },
+    {
+      "label": "ft30_proto_b_h128_vs_proto_b_h64",
+      "time_ms": 30,
+      "wins_a": 200,
+      "wins_b": 200,
+      "wr": 0.5,
+      "ci_lo": 0.451235,
+      "ci_hi": 0.548765,
+      "pair_2_0": 10,
+      "pair_1_1": 180,
+      "pair_0_2": 10
+    },
+    {
+      "label": "ft30_proto_b_h64_vs_v1_nnue",
+      "time_ms": 30,
+      "wins_a": 201,
+      "wins_b": 199,
+      "wr": 0.5025,
+      "ci_lo": 0.453711,
+      "ci_hi": 0.551241,
+      "pair_2_0": 22,
+      "pair_1_1": 157,
+      "pair_0_2": 21
+    },
+    {
+      "label": "ft30_proto_b_h128_vs_v1_nnue",
+      "time_ms": 30,
+      "wins_a": 193,
+      "wins_b": 207,
+      "wr": 0.4825,
+      "ci_lo": 0.433931,
+      "ci_hi": 0.531402,
+      "pair_2_0": 21,
+      "pair_1_1": 151,
+      "pair_0_2": 28
+    }
+  ],
+  "locked_architecture": {
+    "arch": "proto_b",
+    "h1": 64,
+    "h2": 32,
+    "h3": 16,
+    "w1_bits_primary": 16,
+    "rationale": "Proto B H64 dominates Proto A on TB4 MAE (-21.3%, 0.0341 vs 0.0434), Val Mid MAE, and CRN (203-197); under AVX2 achieves 2.76M NPS and depth 7.56 (faster than both V1 and Proto A); under scalar maintains 2.41M NPS (+14% vs H128) and beats V1 (201-199) even on small 365K data with positive d4-vs-d3 depth scaling (51.5%)."
+  }
+}

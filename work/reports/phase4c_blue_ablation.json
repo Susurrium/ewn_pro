@@ -1,0 +1,253 @@
+{
+  "schema_version": "ewn_phase4c_blue_ablation_v1",
+  "bot": "work\\baselines\\bots\\v2_phase4b_exact.exe",
+  "trials": 1000,
+  "total_games": 3000,
+  "time_limit_s": 0.15,
+  "seed": 20264301,
+  "elapsed_sec": 246.64,
+  "strict_over_limit_moves": 0,
+  "all": {
+    "trials": 1000,
+    "V1_Blue": {
+      "wins": 461,
+      "rate": 0.461,
+      "wilson_95ci": [
+        0.43031,
+        0.49199
+      ]
+    },
+    "Orbit16_LP": {
+      "wins": 470,
+      "rate": 0.47,
+      "wilson_95ci": [
+        0.43924,
+        0.50099
+      ]
+    },
+    "Top3_Mix": {
+      "wins": 467,
+      "rate": 0.467,
+      "wilson_95ci": [
+        0.43626,
+        0.49799
+      ]
+    },
+    "Orbit16_vs_V1": {
+      "n": 1000,
+      "x_wins": 470,
+      "y_wins": 461,
+      "x_rate": 0.47,
+      "y_rate": 0.461,
+      "delta": 0.009,
+      "paired_se": 0.02013,
+      "paired_delta_95ci": [
+        -0.03046,
+        0.04846
+      ],
+      "discordant_x_only": 207,
+      "discordant_y_only": 198,
+      "concordant_1_1": 263,
+      "concordant_0_0": 332,
+      "mcnemar_exact_p_two_sided": 0.69103
+    },
+    "Orbit16_vs_Top3": {
+      "n": 1000,
+      "x_wins": 470,
+      "y_wins": 467,
+      "x_rate": 0.47,
+      "y_rate": 0.467,
+      "delta": 0.003,
+      "paired_se": 0.01809,
+      "paired_delta_95ci": [
+        -0.03246,
+        0.03846
+      ],
+      "discordant_x_only": 165,
+      "discordant_y_only": 162,
+      "concordant_1_1": 305,
+      "concordant_0_0": 368,
+      "mcnemar_exact_p_two_sided": 0.91196
+    },
+    "Top3_vs_V1": {
+      "n": 1000,
+      "x_wins": 467,
+      "y_wins": 461,
+      "x_rate": 0.467,
+      "y_rate": 0.461,
+      "delta": 0.006,
+      "paired_se": 0.02001,
+      "paired_delta_95ci": [
+        -0.03322,
+        0.04522
+      ],
+      "discordant_x_only": 203,
+      "discordant_y_only": 197,
+      "concordant_1_1": 264,
+      "concordant_0_0": 336,
+      "mcnemar_exact_p_two_sided": 0.80263
+    }
+  },
+  "vs_V1_Red": {
+    "trials": 500,
+    "V1_Blue": {
+      "wins": 229,
+      "rate": 0.458,
+      "wilson_95ci": [
+        0.41481,
+        0.50183
+      ]
+    },
+    "Orbit16_LP": {
+      "wins": 257,
+      "rate": 0.514,
+      "wilson_95ci": [
+        0.47025,
+        0.55754
+      ]
+    },
+    "Top3_Mix": {
+      "wins": 233,
+      "rate": 0.466,
+      "wilson_95ci": [
+        0.4227,
+        0.50982
+      ]
+    },
+    "Orbit16_vs_V1": {
+      "n": 500,
+      "x_wins": 257,
+      "y_wins": 229,
+      "x_rate": 0.514,
+      "y_rate": 0.458,
+      "delta": 0.056,
+      "paired_se": 0.0282,
+      "paired_delta_95ci": [
+        0.00073,
+        0.11127
+      ],
+      "discordant_x_only": 114,
+      "discordant_y_only": 86,
+      "concordant_1_1": 143,
+      "concordant_0_0": 157,
+      "mcnemar_exact_p_two_sided": 0.05597
+    },
+    "Orbit16_vs_Top3": {
+      "n": 500,
+      "x_wins": 257,
+      "y_wins": 233,
+      "x_rate": 0.514,
+      "y_rate": 0.466,
+      "delta": 0.048,
+      "paired_se": 0.02555,
+      "paired_delta_95ci": [
+        -0.00207,
+        0.09807
+      ],
+      "discordant_x_only": 94,
+      "discordant_y_only": 70,
+      "concordant_1_1": 163,
+      "concordant_0_0": 173,
+      "mcnemar_exact_p_two_sided": 0.07217
+    },
+    "Top3_vs_V1": {
+      "n": 500,
+      "x_wins": 233,
+      "y_wins": 229,
+      "x_rate": 0.466,
+      "y_rate": 0.458,
+      "delta": 0.008,
+      "paired_se": 0.02873,
+      "paired_delta_95ci": [
+        -0.04831,
+        0.06431
+      ],
+      "discordant_x_only": 105,
+      "discordant_y_only": 101,
+      "concordant_1_1": 128,
+      "concordant_0_0": 166,
+      "mcnemar_exact_p_two_sided": 0.8345
+    }
+  },
+  "vs_Orbit16_Red": {
+    "trials": 500,
+    "V1_Blue": {
+      "wins": 232,
+      "rate": 0.464,
+      "wilson_95ci": [
+        0.42073,
+        0.50782
+      ]
+    },
+    "Orbit16_LP": {
+      "wins": 213,
+      "rate": 0.426,
+      "wilson_95ci": [
+        0.38338,
+        0.46975
+      ]
+    },
+    "Top3_Mix": {
+      "wins": 234,
+      "rate": 0.468,
+      "wilson_95ci": [
+        0.42467,
+        0.51181
+      ]
+    },
+    "Orbit16_vs_V1": {
+      "n": 500,
+      "x_wins": 213,
+      "y_wins": 232,
+      "x_rate": 0.426,
+      "y_rate": 0.464,
+      "delta": -0.038,
+      "paired_se": 0.02861,
+      "paired_delta_95ci": [
+        -0.09408,
+        0.01808
+      ],
+      "discordant_x_only": 93,
+      "discordant_y_only": 112,
+      "concordant_1_1": 120,
+      "concordant_0_0": 175,
+      "mcnemar_exact_p_two_sided": 0.20858
+    },
+    "Orbit16_vs_Top3": {
+      "n": 500,
+      "x_wins": 213,
+      "y_wins": 234,
+      "x_rate": 0.426,
+      "y_rate": 0.468,
+      "delta": -0.042,
+      "paired_se": 0.02549,
+      "paired_delta_95ci": [
+        -0.09196,
+        0.00796
+      ],
+      "discordant_x_only": 71,
+      "discordant_y_only": 92,
+      "concordant_1_1": 142,
+      "concordant_0_0": 195,
+      "mcnemar_exact_p_two_sided": 0.11695
+    },
+    "Top3_vs_V1": {
+      "n": 500,
+      "x_wins": 234,
+      "y_wins": 232,
+      "x_rate": 0.468,
+      "y_rate": 0.464,
+      "delta": 0.004,
+      "paired_se": 0.02788,
+      "paired_delta_95ci": [
+        -0.05065,
+        0.05865
+      ],
+      "discordant_x_only": 98,
+      "discordant_y_only": 96,
+      "concordant_1_1": 136,
+      "concordant_0_0": 170,
+      "mcnemar_exact_p_two_sided": 0.94279
+    }
+  }
+}

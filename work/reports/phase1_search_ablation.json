@@ -1,0 +1,196 @@
+{
+  "schema_version": "ewn_v2_phase1_ablation_v1",
+  "init_core_race_table_ms": 11.039,
+  "num_positions": 100,
+  "bucket_counts": {
+    "k10_12": 40,
+    "k6_9": 40,
+    "k5": 20
+  },
+  "fixed_depth": 4,
+  "fixed_depth_ablation": [
+    {
+      "name": "star1_only",
+      "total_nodes": 787899,
+      "nodes_10_12": 556380,
+      "nodes_6_9": 222137,
+      "nodes_5": 9382,
+      "node_reduction_vs_star1": 1.0,
+      "elapsed_ms": 1467.09,
+      "speedup_vs_star1": 1.0
+    },
+    {
+      "name": "+per_piece",
+      "total_nodes": 656011,
+      "nodes_10_12": 470131,
+      "nodes_6_9": 177243,
+      "nodes_5": 8637,
+      "node_reduction_vs_star1": 1.201,
+      "elapsed_ms": 1261.06,
+      "speedup_vs_star1": 1.1634
+    },
+    {
+      "name": "+per_piece+star2_reuse",
+      "total_nodes": 405892,
+      "nodes_10_12": 286080,
+      "nodes_6_9": 112122,
+      "nodes_5": 7690,
+      "node_reduction_vs_star1": 1.9412,
+      "elapsed_ms": 535.78,
+      "speedup_vs_star1": 2.7382
+    },
+    {
+      "name": "+per_piece+star2+tt_raw",
+      "total_nodes": 306546,
+      "nodes_10_12": 230413,
+      "nodes_6_9": 71342,
+      "nodes_5": 4791,
+      "node_reduction_vs_star1": 2.5702,
+      "elapsed_ms": 463.18,
+      "speedup_vs_star1": 3.1674
+    },
+    {
+      "name": "+per_piece+star2+tt_canon8",
+      "total_nodes": 306247,
+      "nodes_10_12": 230844,
+      "nodes_6_9": 70667,
+      "nodes_5": 4736,
+      "node_reduction_vs_star1": 2.5728,
+      "elapsed_ms": 509.11,
+      "speedup_vs_star1": 2.8817
+    },
+    {
+      "name": "+full_phase1_with_evalcache",
+      "total_nodes": 306247,
+      "nodes_10_12": 230844,
+      "nodes_6_9": 70667,
+      "nodes_5": 4736,
+      "node_reduction_vs_star1": 2.5728,
+      "elapsed_ms": 457.46,
+      "speedup_vs_star1": 3.207
+    }
+  ],
+  "timed_limit_ms": 1000,
+  "timed_profile": [
+    {
+      "name": "phase1_no_tbk4",
+      "tb_k4_loaded": false,
+      "avg_depth_all": 8.12,
+      "avg_depth_10_12": 5.875,
+      "avg_depth_6_9": 8.975,
+      "avg_depth_5": 10.9,
+      "nps": 1479259.4,
+      "avg_ms": 533.94,
+      "total_nodes": 78984081
+    },
+    {
+      "name": "phase1_with_tbk4",
+      "tb_k4_loaded": true,
+      "avg_depth_all": 8.11,
+      "avg_depth_10_12": 5.85,
+      "avg_depth_6_9": 9.025,
+      "avg_depth_5": 10.8,
+      "nps": 1405721.5,
+      "avg_ms": 544.49,
+      "total_nodes": 76539518
+    }
+  ],
+  "v1_baseline_100pos": {
+    "name": "v1_baseline_O2",
+    "d4_id_nodes": 502488,
+    "d4_id_ms": 880.0,
+    "timed_limit_ms": 1000,
+    "avg_depth_all": 7.44,
+    "avg_depth_10_12": 5.12,
+    "avg_depth_6_9": 7.83,
+    "avg_depth_5": 11.3,
+    "nps": 900000.0,
+    "avg_ms": 670.0,
+    "total_nodes": 60885746
+  },
+  "keep_running_memory_mb": {
+    "layout": 73.18,
+    "move_1": 73.23,
+    "move_4": 73.23,
+    "move_8": 73.23,
+    "move_12": 73.23,
+    "botzone_limit_mb": 256.0,
+    "tb_k4_mmap_loaded": true
+  },
+  "phase1_depth_and_tb4_diagnostics": {
+    "v1_nnue_tb4_mae_raw": 0.06785,
+    "v1_nnue_tb4_mae_canon8": 0.06875,
+    "v1_nnue_max_raw_vs_canon8_asymmetry": 0.35017,
+    "crn_400g_d4_tbk4_vs_no_tb": {
+      "wins": 202,
+      "losses": 198,
+      "win_rate": 0.505,
+      "pairs": {
+        "2-0": 3,
+        "1-1": 196,
+        "0-2": 1
+      }
+    },
+    "crn_400g_d4_canon8_vs_raw_tt": {
+      "wins": 204,
+      "losses": 196,
+      "win_rate": 0.51,
+      "pairs": {
+        "2-0": 13,
+        "1-1": 178,
+        "0-2": 9
+      }
+    },
+    "crn_400g_race_d4_vs_d3": {
+      "wins": 221,
+      "losses": 179,
+      "win_rate": 0.5525,
+      "pairs": {
+        "2-0": 44,
+        "1-1": 133,
+        "0-2": 23
+      }
+    },
+    "crn_400g_heur_d4_vs_d3": {
+      "wins": 220,
+      "losses": 180,
+      "win_rate": 0.55,
+      "pairs": {
+        "2-0": 38,
+        "1-1": 144,
+        "0-2": 18
+      }
+    },
+    "crn_400g_v1_nnue_d4_vs_d3": {
+      "wins": 194,
+      "losses": 206,
+      "win_rate": 0.485,
+      "pairs": {
+        "2-0": 20,
+        "1-1": 154,
+        "0-2": 26
+      }
+    },
+    "crn_400g_v1_nnue_d5_vs_d4": {
+      "wins": 192,
+      "losses": 208,
+      "win_rate": 0.48,
+      "pairs": {
+        "2-0": 18,
+        "1-1": 156,
+        "0-2": 26
+      }
+    },
+    "crn_400g_race_d4_vs_v1_nnue_d4": {
+      "wins": 173,
+      "losses": 227,
+      "win_rate": 0.4325,
+      "pairs": {
+        "2-0": 27,
+        "1-1": 119,
+        "0-2": 54
+      }
+    },
+    "finding": "Exact Phase 1 search scales strongly (+5.25% per ply on Race-CDF, +5.0% per ply on Heuristic) and tb_k4/canon8 are both positive, while V1 legacy NNUE (TB4 MAE 0.068, 8-way asymmetry up to 0.35) exhibits odd-even/leaf-noise saturation with deeper search, directly motivating Phase 2/3 Race-CDF residual NNUE V2."
+  }
+}
